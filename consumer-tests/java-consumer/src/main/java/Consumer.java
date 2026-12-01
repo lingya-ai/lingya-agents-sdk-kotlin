@@ -20,7 +20,7 @@ public final class Consumer {
             new OpenApiCredentials("abcdefghijklmnopqrstuvwxyzABCDEF", "secret")
         );
         var user = client.blockingForUser("external-user");
-        var input = new AiChatInput("hello", null, null, null, null, null);
+        var input = new AiChatInput("hello", null, null, null, null, null, null, null, null);
         user.getChat().createChat(input);
         input.getQuery();
     }
