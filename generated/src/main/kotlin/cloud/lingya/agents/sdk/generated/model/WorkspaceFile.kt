@@ -34,8 +34,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param relativePath 字段 relativePath / relative path field。
  * @param propertySize 大小（字节）或分页容量 / byte size or page size。
  * @param fileName 文件名 / file name。
- * @param mimeType MIME 类型 / MIME type。
+ * @param mimeType 字段 contentMd5 / content md5 field。
  * @param lastUpdateTime 最后更新时间 / last update time。
+ * @param contentMd5 字段 contentMd5 / content md5 field。
+ * @param contentSha256 字段 contentMd5 / content md5 field。
  */
 
 
@@ -61,15 +63,25 @@ data class WorkspaceFile (
     @get:JsonProperty("fileName")
     val fileName: kotlin.String,
 
-    /* MIME 类型 / MIME type。 */
+    /* 字段 contentMd5 / content md5 field。 */
     @param:JsonProperty("mimeType")
     @get:JsonProperty("mimeType")
-    val mimeType: kotlin.String,
+    val mimeType: kotlin.String?,
 
     /* 最后更新时间 / last update time。 */
     @param:JsonProperty("lastUpdateTime")
     @get:JsonProperty("lastUpdateTime")
-    val lastUpdateTime: java.time.OffsetDateTime
+    val lastUpdateTime: java.time.OffsetDateTime,
+
+    /* 字段 contentMd5 / content md5 field。 */
+    @param:JsonProperty("contentMd5")
+    @get:JsonProperty("contentMd5")
+    val contentMd5: kotlin.String? = null,
+
+    /* 字段 contentMd5 / content md5 field。 */
+    @param:JsonProperty("contentSha256")
+    @get:JsonProperty("contentSha256")
+    val contentSha256: kotlin.String? = null
 
 ) {
 

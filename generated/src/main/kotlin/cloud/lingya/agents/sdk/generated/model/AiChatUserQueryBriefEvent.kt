@@ -36,6 +36,7 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param query 用户问题 / user query。
  * @param attachments 字段 attachments / attachments field。
  * @param executionType 字段 executionType / execution type field。
+ * @param createdTime 创建时间 / creation time。
  */
 
 
@@ -59,7 +60,12 @@ data class AiChatUserQueryBriefEvent (
     /* 字段 executionType / execution type field。 */
     @param:JsonProperty("executionType")
     @get:JsonProperty("executionType")
-    val executionType: AiChatUserQueryBriefEvent.ExecutionType? = null
+    val executionType: AiChatUserQueryBriefEvent.ExecutionType? = null,
+
+    /* 创建时间 / creation time。 */
+    @param:JsonProperty("createdTime")
+    @get:JsonProperty("createdTime")
+    val createdTime: java.time.OffsetDateTime? = null
 
 ) {
 
@@ -75,7 +81,7 @@ data class AiChatUserQueryBriefEvent (
     /**
      * 字段 executionType / execution type field。
      *
-     * Values: USER_MESSAGE,ASYNC_TASK_NOTIFICATION,SUBAGENT_ASYNC_EXECUTION,SUBAGENT,CONTEXT_COMPRESSION,CONTEXT_INSPECTION,COLLABORATION_TURN,COLLABORATION_STEER,COLLABORATION_NOTIFICATION,GOAL_CONTINUATION,unknown_default_open_api
+     * Values: USER_MESSAGE,ASYNC_TASK_NOTIFICATION,SUBAGENT_ASYNC_EXECUTION,SUBAGENT,CONTEXT_COMPRESSION,CONTEXT_INSPECTION,COLLABORATION_TURN,COLLABORATION_STEER,COLLABORATION_NOTIFICATION,GOAL_CONTINUATION,SCHEDULE_WAKEUP,unknown_default_open_api
      */
     enum class ExecutionType(@get:JsonValue val value: kotlin.String) {
         @JsonProperty(value = "USER_MESSAGE") USER_MESSAGE("USER_MESSAGE"),
@@ -88,6 +94,7 @@ data class AiChatUserQueryBriefEvent (
         @JsonProperty(value = "COLLABORATION_STEER") COLLABORATION_STEER("COLLABORATION_STEER"),
         @JsonProperty(value = "COLLABORATION_NOTIFICATION") COLLABORATION_NOTIFICATION("COLLABORATION_NOTIFICATION"),
         @JsonProperty(value = "GOAL_CONTINUATION") GOAL_CONTINUATION("GOAL_CONTINUATION"),
+        @JsonProperty(value = "SCHEDULE_WAKEUP") SCHEDULE_WAKEUP("SCHEDULE_WAKEUP"),
         @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
     }
 

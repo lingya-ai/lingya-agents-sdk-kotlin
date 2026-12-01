@@ -17,6 +17,8 @@ import cloud.lingya.agents.sdk.generated.model.ChatStreamProbeEvent
 import cloud.lingya.agents.sdk.generated.model.ChatStreamProbeInput
 import cloud.lingya.agents.sdk.generated.model.CodeMessage
 import cloud.lingya.agents.sdk.generated.model.EditAgentGoalInput
+import cloud.lingya.agents.sdk.generated.model.SpeechTranscription
+import cloud.lingya.agents.sdk.generated.model.SpeechTranscriptionInput
 import cloud.lingya.agents.sdk.generated.model.ValidationError
 
 interface ChatApi {
@@ -245,5 +247,26 @@ interface ChatApi {
      */
     @POST("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/goal/resume")
     suspend fun resumeGoal(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Body agentGoalRefInput: AgentGoalRefInput): Response<AgentGoal>
+
+    /**
+     * POST api/agents/channel/openapi/v1/{channelId}/chat/speech/transcriptions
+     * 转写已上传音频 / Transcribe an uploaded audio file
+     * ### 使用场景 把已上传的音频文件转写为文本。  ### Use case Transcribe an uploaded audio file into text.  ### 前置条件 fileId 是当前用户已上传且仍可访问的文件；租户已配置可用的 ASR，且音频格式与大小在限制内。  ### Prerequisites fileId is a file uploaded by the current user and still accessible; the tenant has a usable ASR configuration and the audio format and size are within limits.  ### 行为与副作用 创建转写任务或同步返回结果；state 为 RUNNING 时表示仍在处理。  ### Behavior and side effects Creates a transcription task or returns the result synchronously; state RUNNING means processing is still in progress.  ### 后续调用 按 state 读取 text 或 failureCode，必要时用相同 clientRequestId 重试。  ### Next step Read text or failureCode according to state, and retry with the same clientRequestId when needed.  ### 接口摘要 转写已上传音频 / Transcribe an uploaded audio file  ### Operation summary 转写已上传音频 / Transcribe an uploaded audio file
+     * Responses:
+     *  - 201: 转写已上传音频 / Transcribe an uploaded audio file 的成功响应。 / Successful response for transcribeSpeech.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param speechTranscriptionInput 转写已上传音频 / Transcribe an uploaded audio file 的 JSON 请求参数。 / JSON request parameters for transcribeSpeech.
+     * @return [SpeechTranscription]
+     */
+    @POST("api/agents/channel/openapi/v1/{channelId}/chat/speech/transcriptions")
+    suspend fun transcribeSpeech(@Path("channelId") channelId: kotlin.String, @Body speechTranscriptionInput: SpeechTranscriptionInput): Response<SpeechTranscription>
 
 }

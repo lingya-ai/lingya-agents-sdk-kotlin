@@ -23,6 +23,7 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.ConversationReference
 import cloud.lingya.agents.sdk.generated.model.MediaAttachment
 import cloud.lingya.agents.sdk.generated.model.MultimodalMediaAttachment
 
@@ -33,21 +34,22 @@ import com.fasterxml.jackson.annotation.JsonValue
 /**
  * ConversationUserMessage 的公开协议结构。 / Public contract for conversation user message.
  *
- * @param text 字段 text / text field。
+ * @param text 字段 contentMd5 / content md5 field。
  * @param executionType 字段 executionType / execution type field。
  * @param type 类型判别值 / type discriminator。
  * @param metadata 消息来源定义的动态 JSON 元数据。 / Dynamic JSON metadata defined by the message source.
  * @param multimodalAttachments 字段 multimodalAttachments / multimodal attachments field。
  * @param attachments 字段 attachments / attachments field。
+ * @param referenceConversations 字段 referenceConversations / reference conversations field。
  */
 
 
 data class ConversationUserMessage (
 
-    /* 字段 text / text field。 */
+    /* 字段 contentMd5 / content md5 field。 */
     @param:JsonProperty("text")
     @get:JsonProperty("text")
-    val text: kotlin.String,
+    val text: kotlin.String?,
 
     /* 字段 executionType / execution type field。 */
     @param:JsonProperty("executionType")
@@ -72,7 +74,12 @@ data class ConversationUserMessage (
     /* 字段 attachments / attachments field。 */
     @param:JsonProperty("attachments")
     @get:JsonProperty("attachments")
-    val attachments: kotlin.collections.List<MediaAttachment>? = null
+    val attachments: kotlin.collections.List<MediaAttachment>? = null,
+
+    /* 字段 referenceConversations / reference conversations field。 */
+    @param:JsonProperty("referenceConversations")
+    @get:JsonProperty("referenceConversations")
+    val referenceConversations: kotlin.collections.List<ConversationReference>? = null
 
 ) {
 

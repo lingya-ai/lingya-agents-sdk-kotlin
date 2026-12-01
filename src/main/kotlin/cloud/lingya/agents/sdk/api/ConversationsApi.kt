@@ -76,6 +76,7 @@ public class ConversationsApi internal constructor(
      * @param keyword 标题或正文检索关键字。 / Title or content search keyword.
      * @param groupFilter 字段 groupFilter / group filter field。
      * @param groupId groupFilter 为 GROUP 时必填。 / Required when groupFilter is GROUP.
+     * @param pinned 置顶筛选；为空表示不筛选。 / Pinned filter; empty means no filter.
      * @return 契约定义的强类型响应。 / The typed response defined by the contract.
      */
     public suspend fun listConversations(
@@ -85,7 +86,8 @@ public class ConversationsApi internal constructor(
         keyword: kotlin.String? = null,
         groupFilter: GeneratedConversationsApi.GroupFilterListConversations? = GeneratedConversationsApi.GroupFilterListConversations.ALL,
         groupId: kotlin.Long? = null,
-    ): ConversationSummaryList = listConversations(current, size, status, keyword, groupFilter, groupId, RequestOptions())
+        pinned: kotlin.Boolean? = null,
+    ): ConversationSummaryList = listConversations(current, size, status, keyword, groupFilter, groupId, pinned, RequestOptions())
     public suspend fun listConversations(
         current: kotlin.Int? = 0,
         size: kotlin.Int? = 30,
@@ -93,9 +95,10 @@ public class ConversationsApi internal constructor(
         keyword: kotlin.String? = null,
         groupFilter: GeneratedConversationsApi.GroupFilterListConversations? = GeneratedConversationsApi.GroupFilterListConversations.ALL,
         groupId: kotlin.Long? = null,
+        pinned: kotlin.Boolean? = null,
         requestOptions: RequestOptions,
     ): ConversationSummaryList =
-        userClient.execute(requestOptions) { api -> api.conversations.listConversations(channelId, current, size, status, keyword, groupFilter, groupId).bodyOrThrow() }
+        userClient.execute(requestOptions) { api -> api.conversations.listConversations(channelId, current, size, status, keyword, groupFilter, groupId, pinned).bodyOrThrow() }
 
     /**
      * 查询活动会话 / List active conversations
@@ -294,5 +297,191 @@ public class ConversationsApi internal constructor(
         requestOptions: RequestOptions,
     ): ConversationMetadata =
         userClient.execute(requestOptions) { api -> api.conversations.moveConversationToGroup(channelId, conversationId, input).bodyOrThrow() }
+
+    /**
+     * 查询会话日程 / List conversation schedules
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param page 分页信息 / page metadata。
+     * @param size 单页记录数。 / Number of records per page.
+     * @param includeTerminal 字段 includeTerminal / include terminal field。
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun listConversationSchedules(
+        conversationId: kotlin.String,
+        page: kotlin.Int? = 0,
+        size: kotlin.Int? = 20,
+        includeTerminal: kotlin.Boolean? = false,
+    ): ConversationSchedulePage = listConversationSchedules(conversationId, page, size, includeTerminal, RequestOptions())
+    public suspend fun listConversationSchedules(
+        conversationId: kotlin.String,
+        page: kotlin.Int? = 0,
+        size: kotlin.Int? = 20,
+        includeTerminal: kotlin.Boolean? = false,
+        requestOptions: RequestOptions,
+    ): ConversationSchedulePage =
+        userClient.execute(requestOptions) { api -> api.conversations.listConversationSchedules(channelId, conversationId, page, size, includeTerminal).bodyOrThrow() }
+
+    /**
+     * 读取日程详情 / Get a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun getConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+    ): ConversationSchedule = getConversationSchedule(conversationId, scheduleUk, RequestOptions())
+    public suspend fun getConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule =
+        userClient.execute(requestOptions) { api -> api.conversations.getConversationSchedule(channelId, conversationId, scheduleUk).bodyOrThrow() }
+
+    /**
+     * 编辑日程 / Update a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param input 编辑日程 / Update a conversation schedule 的强类型请求体。 / Typed request body for updateConversationSchedule.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun updateConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: UpdateConversationScheduleInput,
+    ): ConversationSchedule = updateConversationSchedule(conversationId, scheduleUk, input, RequestOptions())
+    public suspend fun updateConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: UpdateConversationScheduleInput,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule =
+        userClient.execute(requestOptions) { api -> api.conversations.updateConversationSchedule(channelId, conversationId, scheduleUk, input).bodyOrThrow() }
+
+    /**
+     * 查询日程触发记录 / List schedule fire history
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param page 分页信息 / page metadata。
+     * @param size 单页记录数。 / Number of records per page.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun listConversationScheduleFires(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        page: kotlin.Int? = 0,
+        size: kotlin.Int? = 20,
+    ): ConversationScheduleFirePage = listConversationScheduleFires(conversationId, scheduleUk, page, size, RequestOptions())
+    public suspend fun listConversationScheduleFires(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        page: kotlin.Int? = 0,
+        size: kotlin.Int? = 20,
+        requestOptions: RequestOptions,
+    ): ConversationScheduleFirePage =
+        userClient.execute(requestOptions) { api -> api.conversations.listConversationScheduleFires(channelId, conversationId, scheduleUk, page, size).bodyOrThrow() }
+
+    /**
+     * 暂停日程 / Pause a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param input 暂停日程 / Pause a conversation schedule 的强类型请求体。 / Typed request body for pauseConversationSchedule.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun pauseConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: PauseConversationScheduleInput,
+    ): ConversationSchedule = pauseConversationSchedule(conversationId, scheduleUk, input, RequestOptions())
+    public suspend fun pauseConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: PauseConversationScheduleInput,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule =
+        userClient.execute(requestOptions) { api -> api.conversations.pauseConversationSchedule(channelId, conversationId, scheduleUk, input).bodyOrThrow() }
+
+    /**
+     * 恢复日程 / Resume a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param input 恢复日程 / Resume a conversation schedule 的强类型请求体。 / Typed request body for resumeConversationSchedule.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun resumeConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: ResumeConversationScheduleInput,
+    ): ConversationSchedule = resumeConversationSchedule(conversationId, scheduleUk, input, RequestOptions())
+    public suspend fun resumeConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: ResumeConversationScheduleInput,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule =
+        userClient.execute(requestOptions) { api -> api.conversations.resumeConversationSchedule(channelId, conversationId, scheduleUk, input).bodyOrThrow() }
+
+    /**
+     * 取消日程 / Cancel a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param input 取消日程 / Cancel a conversation schedule 的强类型请求体。 / Typed request body for cancelConversationSchedule.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun cancelConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: CancelConversationScheduleInput,
+    ): ConversationSchedule = cancelConversationSchedule(conversationId, scheduleUk, input, RequestOptions())
+    public suspend fun cancelConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: CancelConversationScheduleInput,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule =
+        userClient.execute(requestOptions) { api -> api.conversations.cancelConversationSchedule(channelId, conversationId, scheduleUk, input).bodyOrThrow() }
+
+    /**
+     * 查询可引用会话 / List referenceable conversations
+     *
+     * @param currentConversationId 字段 currentConversationId / current conversation id field。
+     * @param query 用户问题 / user query。
+     * @param limit 字段 limit / limit field。
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun listConversationReferenceCandidates(
+        currentConversationId: kotlin.String? = null,
+        query: kotlin.String? = null,
+        limit: kotlin.Int? = 20,
+    ): ConversationReferenceCandidateList = listConversationReferenceCandidates(currentConversationId, query, limit, RequestOptions())
+    public suspend fun listConversationReferenceCandidates(
+        currentConversationId: kotlin.String? = null,
+        query: kotlin.String? = null,
+        limit: kotlin.Int? = 20,
+        requestOptions: RequestOptions,
+    ): ConversationReferenceCandidateList =
+        userClient.execute(requestOptions) { api -> api.conversations.listConversationReferenceCandidates(channelId, currentConversationId, query, limit).bodyOrThrow() }
+
+    /**
+     * 读取执行状态 / Get conversation execution state
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun getConversationExecution(
+        conversationId: kotlin.String,
+    ): ConversationExecutionState = getConversationExecution(conversationId, RequestOptions())
+    public suspend fun getConversationExecution(
+        conversationId: kotlin.String,
+        requestOptions: RequestOptions,
+    ): ConversationExecutionState =
+        userClient.execute(requestOptions) { api -> api.conversations.getConversationExecution(channelId, conversationId).bodyOrThrow() }
 
 }

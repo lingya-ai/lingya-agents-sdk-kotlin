@@ -278,6 +278,27 @@ public class MessagesApi internal constructor(
         userClient.execute(requestOptions) { api -> api.messages.cancelQueuedMessage(channelId, conversationId, messageId).bodyOrThrow() }
 
     /**
+     * 调整排队消息 / Update a queued message
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param messageId 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+     * @param input 调整排队消息 / Update a queued message 的强类型请求体。 / Typed request body for updateQueuedMessage.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun updateQueuedMessage(
+        conversationId: kotlin.String,
+        messageId: kotlin.String,
+        input: AgentQueueActionInput,
+    ): ConversationMessage = updateQueuedMessage(conversationId, messageId, input, RequestOptions())
+    public suspend fun updateQueuedMessage(
+        conversationId: kotlin.String,
+        messageId: kotlin.String,
+        input: AgentQueueActionInput,
+        requestOptions: RequestOptions,
+    ): ConversationMessage =
+        userClient.execute(requestOptions) { api -> api.messages.updateQueuedMessage(channelId, conversationId, messageId, input).bodyOrThrow() }
+
+    /**
      * 增量同步消息 / Sync conversation messages
      *
      * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
@@ -297,5 +318,86 @@ public class MessagesApi internal constructor(
         requestOptions: RequestOptions,
     ): ConversationMessageSync =
         userClient.execute(requestOptions) { api -> api.messages.syncConversationMessages(channelId, conversationId, afterMessageId, size).bodyOrThrow() }
+
+    /**
+     * 读取协作子会话 / Get a collaboration child conversation
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param childConversationId 字段 childConversationId / child conversation id field。
+     * @param current 从 0 开始的页码。 / Zero-based page index.
+     * @param size 单页记录数。 / Number of records per page.
+     * @param orderBy 排序字段列表。 / Ordered list of sort fields.
+     * @param orderDirection 排序方向。 / Sort direction.
+     * @param orderNullHandling 空值排序策略。 / Null ordering strategy.
+     * @param keyword 标题或正文检索关键字。 / Title or content search keyword.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun getCollaborationChildConversation(
+        conversationId: kotlin.String,
+        childConversationId: kotlin.String,
+        current: kotlin.Int? = null,
+        size: kotlin.Int? = 30,
+        orderBy: kotlin.collections.List<kotlin.String>? = null,
+        orderDirection: GeneratedMessagesApi.OrderDirectionGetCollaborationChildConversation? = GeneratedMessagesApi.OrderDirectionGetCollaborationChildConversation.ASC,
+        orderNullHandling: GeneratedMessagesApi.OrderNullHandlingGetCollaborationChildConversation? = GeneratedMessagesApi.OrderNullHandlingGetCollaborationChildConversation.NATIVE,
+        keyword: kotlin.String? = null,
+    ): CollaborationChildConversation = getCollaborationChildConversation(conversationId, childConversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword, RequestOptions())
+    public suspend fun getCollaborationChildConversation(
+        conversationId: kotlin.String,
+        childConversationId: kotlin.String,
+        current: kotlin.Int? = null,
+        size: kotlin.Int? = 30,
+        orderBy: kotlin.collections.List<kotlin.String>? = null,
+        orderDirection: GeneratedMessagesApi.OrderDirectionGetCollaborationChildConversation? = GeneratedMessagesApi.OrderDirectionGetCollaborationChildConversation.ASC,
+        orderNullHandling: GeneratedMessagesApi.OrderNullHandlingGetCollaborationChildConversation? = GeneratedMessagesApi.OrderNullHandlingGetCollaborationChildConversation.NATIVE,
+        keyword: kotlin.String? = null,
+        requestOptions: RequestOptions,
+    ): CollaborationChildConversation =
+        userClient.execute(requestOptions) { api -> api.messages.getCollaborationChildConversation(channelId, conversationId, childConversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword).bodyOrThrow() }
+
+    /**
+     * 批量读取协作子会话事件 / Get collaboration child events in batch
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param childConversationId 字段 childConversationId / child conversation id field。
+     * @param input 批量读取协作子会话事件 / Get collaboration child events in batch 的强类型请求体。 / Typed request body for getCollaborationChildEventsBatch.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun getCollaborationChildEventsBatch(
+        conversationId: kotlin.String,
+        childConversationId: kotlin.String,
+        input: AiChatEventsBatchInput,
+    ): AiChatEventsBatch = getCollaborationChildEventsBatch(conversationId, childConversationId, input, RequestOptions())
+    public suspend fun getCollaborationChildEventsBatch(
+        conversationId: kotlin.String,
+        childConversationId: kotlin.String,
+        input: AiChatEventsBatchInput,
+        requestOptions: RequestOptions,
+    ): AiChatEventsBatch =
+        userClient.execute(requestOptions) { api -> api.messages.getCollaborationChildEventsBatch(channelId, conversationId, childConversationId, input).bodyOrThrow() }
+
+    /**
+     * 增量同步协作子会话消息 / Sync collaboration child messages
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param childConversationId 字段 childConversationId / child conversation id field。
+     * @param afterMessageId 通知消息同步游标。 / Notification-message sync cursor.
+     * @param size 单页记录数。 / Number of records per page.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun syncCollaborationChildMessages(
+        conversationId: kotlin.String,
+        childConversationId: kotlin.String,
+        afterMessageId: kotlin.String? = null,
+        size: kotlin.Int? = 50,
+    ): ConversationMessageSync = syncCollaborationChildMessages(conversationId, childConversationId, afterMessageId, size, RequestOptions())
+    public suspend fun syncCollaborationChildMessages(
+        conversationId: kotlin.String,
+        childConversationId: kotlin.String,
+        afterMessageId: kotlin.String? = null,
+        size: kotlin.Int? = 50,
+        requestOptions: RequestOptions,
+    ): ConversationMessageSync =
+        userClient.execute(requestOptions) { api -> api.messages.syncCollaborationChildMessages(channelId, conversationId, childConversationId, afterMessageId, size).bodyOrThrow() }
 
 }

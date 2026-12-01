@@ -28,6 +28,7 @@ import cloud.lingya.agents.sdk.generated.model.Usage
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.fasterxml.jackson.annotation.JsonValue
 
 /**
  * ConversationMessage 的公开协议结构。 / Public contract for conversation message.
@@ -46,6 +47,9 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param lastUpdateTime 最后更新时间 / last update time。
  * @param executionType 字段 executionType / execution type field。
  * @param parentMessageId 字段 parentMessageId / parent message id field。
+ * @param executionStartedTime 字段 executionStartedTime / execution started time field。
+ * @param terminalTime 字段 terminalTime / terminal time field。
+ * @param placement 字段 placement / placement field。
  */
 
 
@@ -119,10 +123,34 @@ data class ConversationMessage (
     /* 字段 parentMessageId / parent message id field。 */
     @param:JsonProperty("parentMessageId")
     @get:JsonProperty("parentMessageId")
-    val parentMessageId: kotlin.String? = null
+    val parentMessageId: kotlin.String? = null,
+
+    /* 字段 executionStartedTime / execution started time field。 */
+    @param:JsonProperty("executionStartedTime")
+    @get:JsonProperty("executionStartedTime")
+    val executionStartedTime: java.time.OffsetDateTime? = null,
+
+    /* 字段 terminalTime / terminal time field。 */
+    @param:JsonProperty("terminalTime")
+    @get:JsonProperty("terminalTime")
+    val terminalTime: java.time.OffsetDateTime? = null,
+
+    /* 字段 placement / placement field。 */
+    @param:JsonProperty("placement")
+    @get:JsonProperty("placement")
+    val placement: ConversationMessage.Placement? = null
 
 ) {
 
+    /**
+     * 字段 placement / placement field。
+     *
+     * Values: STEERING,unknown_default_open_api
+     */
+    enum class Placement(@get:JsonValue val value: kotlin.String) {
+        @JsonProperty(value = "STEERING") STEERING("STEERING"),
+        @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
+    }
 
 }
 

@@ -24,7 +24,9 @@
 package cloud.lingya.agents.sdk.generated.model
 
 import cloud.lingya.agents.sdk.generated.model.AgentGoalConfig
+import cloud.lingya.agents.sdk.generated.model.AgentsSpeechConfig
 import cloud.lingya.agents.sdk.generated.model.AttachmentExtension
+import cloud.lingya.agents.sdk.generated.model.ConversationScheduleConfig
 import cloud.lingya.agents.sdk.generated.model.ModelConfig
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
@@ -36,6 +38,9 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param modelConfig 字段 modelConfig / model config field。
  * @param supportAttachmentExt 字段 supportAttachmentExt / support attachment ext field。
  * @param maxAttachmentCount 字段 maxAttachmentCount / max attachment count field。
+ * @param conversationSchedule 字段 conversationSchedule / conversation schedule field。
+ * @param speech 字段 speech / speech field。
+ * @param asrConfigId 字段 asrConfigId / asr config id field。
  * @param goal 字段 goal / goal field。
  */
 
@@ -56,6 +61,21 @@ data class AgentsConfig (
     @param:JsonProperty("maxAttachmentCount")
     @get:JsonProperty("maxAttachmentCount")
     val maxAttachmentCount: kotlin.Int,
+
+    /* 字段 conversationSchedule / conversation schedule field。 */
+    @param:JsonProperty("conversationSchedule")
+    @get:JsonProperty("conversationSchedule")
+    val conversationSchedule: ConversationScheduleConfig? = null,
+
+    /* 字段 speech / speech field。 */
+    @param:JsonProperty("speech")
+    @get:JsonProperty("speech")
+    val speech: AgentsSpeechConfig? = null,
+
+    /* 字段 asrConfigId / asr config id field。 */
+    @param:JsonProperty("asrConfigId")
+    @get:JsonProperty("asrConfigId")
+    val asrConfigId: kotlin.Long? = null,
 
     /* 字段 goal / goal field。 */
     @param:JsonProperty("goal")

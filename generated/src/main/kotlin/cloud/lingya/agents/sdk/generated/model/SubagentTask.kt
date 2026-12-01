@@ -26,6 +26,7 @@ package cloud.lingya.agents.sdk.generated.model
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.fasterxml.jackson.annotation.JsonValue
 
 /**
  * SubagentTask 的公开协议结构。 / Public contract for subagent task.
@@ -49,6 +50,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param failureMessage 字段 failureMessage / failure message field。
  * @param startedTime 字段 startedTime / started time field。
  * @param completedTime 字段 completedTime / completed time field。
+ * @param kind 字段 kind / kind field。
  */
 
 
@@ -147,10 +149,25 @@ data class SubagentTask (
     /* 字段 completedTime / completed time field。 */
     @param:JsonProperty("completedTime")
     @get:JsonProperty("completedTime")
-    val completedTime: java.time.OffsetDateTime? = null
+    val completedTime: java.time.OffsetDateTime? = null,
+
+    /* 字段 kind / kind field。 */
+    @param:JsonProperty("kind")
+    @get:JsonProperty("kind")
+    val kind: SubagentTask.Kind? = null
 
 ) {
 
+    /**
+     * 字段 kind / kind field。
+     *
+     * Values: ASYNC_SUBAGENT,COLLABORATION_CHILD,unknown_default_open_api
+     */
+    enum class Kind(@get:JsonValue val value: kotlin.String) {
+        @JsonProperty(value = "ASYNC_SUBAGENT") ASYNC_SUBAGENT("ASYNC_SUBAGENT"),
+        @JsonProperty(value = "COLLABORATION_CHILD") COLLABORATION_CHILD("COLLABORATION_CHILD"),
+        @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
+    }
 
 }
 

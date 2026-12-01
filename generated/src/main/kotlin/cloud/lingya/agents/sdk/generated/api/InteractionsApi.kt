@@ -9,6 +9,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import cloud.lingya.agents.sdk.generated.model.CodeMessage
 import cloud.lingya.agents.sdk.generated.model.OperationResult
 import cloud.lingya.agents.sdk.generated.model.PlanApprovalInput
+import cloud.lingya.agents.sdk.generated.model.PlanApprovalResult
 import cloud.lingya.agents.sdk.generated.model.PlanStatus
 import cloud.lingya.agents.sdk.generated.model.UserInputAnswerInput
 import cloud.lingya.agents.sdk.generated.model.UserInputStatus
@@ -52,10 +53,10 @@ interface InteractionsApi {
      *
      * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
      * @param planApprovalInput 提交计划审批 / Submit plan approval 的 JSON 请求参数。 / JSON request parameters for approvePlan.
-     * @return [OperationResult]
+     * @return [PlanApprovalResult]
      */
     @POST("api/agents/channel/openapi/v1/{channelId}/chat/plan/approve")
-    suspend fun approvePlan(@Path("channelId") channelId: kotlin.String, @Body planApprovalInput: PlanApprovalInput): Response<OperationResult>
+    suspend fun approvePlan(@Path("channelId") channelId: kotlin.String, @Body planApprovalInput: PlanApprovalInput): Response<PlanApprovalResult>
 
     /**
      * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/{messageId}/plan/status

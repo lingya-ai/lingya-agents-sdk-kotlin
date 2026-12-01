@@ -6,10 +6,12 @@ import retrofit2.Response
 import okhttp3.RequestBody
 import com.fasterxml.jackson.annotation.JsonProperty
 
+import cloud.lingya.agents.sdk.generated.model.CancelConversationScheduleInput
 import cloud.lingya.agents.sdk.generated.model.CodeMessage
 import cloud.lingya.agents.sdk.generated.model.ConversationActivityBatchInput
 import cloud.lingya.agents.sdk.generated.model.ConversationActivityList
 import cloud.lingya.agents.sdk.generated.model.ConversationContextUsage
+import cloud.lingya.agents.sdk.generated.model.ConversationExecutionState
 import cloud.lingya.agents.sdk.generated.model.ConversationGroup
 import cloud.lingya.agents.sdk.generated.model.ConversationGroupDeleted
 import cloud.lingya.agents.sdk.generated.model.ConversationGroupList
@@ -18,16 +20,46 @@ import cloud.lingya.agents.sdk.generated.model.ConversationIds
 import cloud.lingya.agents.sdk.generated.model.ConversationMetadata
 import cloud.lingya.agents.sdk.generated.model.ConversationReadReceipt
 import cloud.lingya.agents.sdk.generated.model.ConversationReadReceiptInput
+import cloud.lingya.agents.sdk.generated.model.ConversationReferenceCandidateList
+import cloud.lingya.agents.sdk.generated.model.ConversationSchedule
+import cloud.lingya.agents.sdk.generated.model.ConversationScheduleFirePage
+import cloud.lingya.agents.sdk.generated.model.ConversationSchedulePage
 import cloud.lingya.agents.sdk.generated.model.ConversationStats
 import cloud.lingya.agents.sdk.generated.model.ConversationStatusInput
 import cloud.lingya.agents.sdk.generated.model.ConversationSummary
 import cloud.lingya.agents.sdk.generated.model.ConversationSummaryList
 import cloud.lingya.agents.sdk.generated.model.ConversationTitle
 import cloud.lingya.agents.sdk.generated.model.ConversationTitleInput
+import cloud.lingya.agents.sdk.generated.model.PauseConversationScheduleInput
+import cloud.lingya.agents.sdk.generated.model.ResumeConversationScheduleInput
 import cloud.lingya.agents.sdk.generated.model.UpdateConversationGroupInput
+import cloud.lingya.agents.sdk.generated.model.UpdateConversationScheduleInput
 import cloud.lingya.agents.sdk.generated.model.ValidationError
 
 interface ConversationsApi {
+    /**
+     * POST api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/cancel
+     * 取消日程 / Cancel a conversation schedule
+     * ### 使用场景 取消日程并停止后续触发。  ### Use case Cancel a schedule and stop future fires.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 终态不可恢复；已取消的日程保留墓碑。  ### Behavior and side effects Terminal and irreversible; the cancelled schedule keeps a tombstone.  ### 后续调用 读取触发记录确认投递结果。  ### Next step Read the fire history to confirm delivery.  ### 接口摘要 取消日程 / Cancel a conversation schedule  ### Operation summary 取消日程 / Cancel a conversation schedule
+     * Responses:
+     *  - 201: 取消日程 / Cancel a conversation schedule 的成功响应。 / Successful response for cancelConversationSchedule.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param cancelConversationScheduleInput 取消日程 / Cancel a conversation schedule 的 JSON 请求参数。 / JSON request parameters for cancelConversationSchedule.
+     * @return [ConversationSchedule]
+     */
+    @POST("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/cancel")
+    suspend fun cancelConversationSchedule(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("scheduleUk") scheduleUk: kotlin.String, @Body cancelConversationScheduleInput: CancelConversationScheduleInput): Response<ConversationSchedule>
+
     /**
      * POST api/agents/channel/openapi/v1/{channelId}/chat/conversation-groups
      * 创建会话分组 / Create conversation group
@@ -111,6 +143,49 @@ interface ConversationsApi {
      */
     @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/context-usage")
     suspend fun getConversationContextUsage(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String): Response<ConversationContextUsage>
+
+    /**
+     * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/execution
+     * 读取执行状态 / Get conversation execution state
+     * ### 使用场景 读取会话当前的执行状态。  ### Use case Read the current execution state of a conversation.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 只读；没有执行记录时返回 404。  ### Behavior and side effects Read-only; returns 404 when no execution record exists.  ### 后续调用 按 state 决定是否中断、等待回答或刷新消息。  ### Next step Use state to decide whether to interrupt, wait for input, or refresh messages.  ### 接口摘要 读取执行状态 / Get conversation execution state  ### Operation summary 读取执行状态 / Get conversation execution state
+     * Responses:
+     *  - 200: 读取执行状态 / Get conversation execution state 的成功响应。 / Successful response for getConversationExecution.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @return [ConversationExecutionState]
+     */
+    @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/execution")
+    suspend fun getConversationExecution(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String): Response<ConversationExecutionState>
+
+    /**
+     * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}
+     * 读取日程详情 / Get a conversation schedule
+     * ### 使用场景 读取单条日程的完整状态。  ### Use case Read the complete state of one schedule.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 只读。  ### Behavior and side effects Read-only.  ### 后续调用 用 revision 做后续乐观并发修改。  ### Next step Use revision for subsequent optimistic-concurrency updates.  ### 接口摘要 读取日程详情 / Get a conversation schedule  ### Operation summary 读取日程详情 / Get a conversation schedule
+     * Responses:
+     *  - 200: 读取日程详情 / Get a conversation schedule 的成功响应。 / Successful response for getConversationSchedule.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @return [ConversationSchedule]
+     */
+    @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}")
+    suspend fun getConversationSchedule(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("scheduleUk") scheduleUk: kotlin.String): Response<ConversationSchedule>
 
     /**
      * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/stats
@@ -214,6 +289,77 @@ interface ConversationsApi {
     @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversation-groups")
     suspend fun listConversationGroups(@Path("channelId") channelId: kotlin.String): Response<ConversationGroupList>
 
+    /**
+     * GET api/agents/channel/openapi/v1/{channelId}/chat/conversation-reference-candidates
+     * 查询可引用会话 / List referenceable conversations
+     * ### 使用场景 查询当前用户可引用的历史会话。  ### Use case List conversations the current user can reference.  ### 前置条件 候选与 conversation_read 共用可见性规则；只返回活跃主会话并排除当前会话。  ### Prerequisites Candidates share visibility rules with conversation_read; only active main conversations are returned and the current conversation is excluded.  ### 行为与副作用 只读；对 OpenAPI 渠道当前返回空列表。  ### Behavior and side effects Read-only; currently returns an empty list for the OpenAPI channel.  ### 后续调用 把选中的会话 ID 放入聊天的 referenceConversations。  ### Next step Put the selected conversation IDs into referenceConversations when chatting.  ### 接口摘要 查询可引用会话 / List referenceable conversations  ### Operation summary 查询可引用会话 / List referenceable conversations
+     * Responses:
+     *  - 200: 查询可引用会话 / List referenceable conversations 的成功响应。 / Successful response for listConversationReferenceCandidates.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param currentConversationId 字段 currentConversationId / current conversation id field。 (optional)
+     * @param query 用户问题 / user query。 (optional)
+     * @param limit 字段 limit / limit field。 (optional, default to 20)
+     * @return [ConversationReferenceCandidateList]
+     */
+    @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversation-reference-candidates")
+    suspend fun listConversationReferenceCandidates(@Path("channelId") channelId: kotlin.String, @Query("currentConversationId") currentConversationId: kotlin.String? = null, @Query("query") query: kotlin.String? = null, @Query("limit") limit: kotlin.Int? = 20): Response<ConversationReferenceCandidateList>
+
+    /**
+     * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/fires
+     * 查询日程触发记录 / List schedule fire history
+     * ### 使用场景 查看日程的历史触发记录。  ### Use case List historical fire records of a schedule.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 只读，分页返回触发时间、状态与错误。  ### Behavior and side effects Read-only; returns fire time, status, and errors in pages.  ### 后续调用 根据触发状态判断投递是否成功。  ### Next step Use the fire status to determine whether delivery succeeded.  ### 接口摘要 查询日程触发记录 / List schedule fire history  ### Operation summary 查询日程触发记录 / List schedule fire history
+     * Responses:
+     *  - 200: 查询日程触发记录 / List schedule fire history 的成功响应。 / Successful response for listConversationScheduleFires.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param page 分页信息 / page metadata。 (optional, default to 0)
+     * @param size 单页记录数。 / Number of records per page. (optional, default to 20)
+     * @return [ConversationScheduleFirePage]
+     */
+    @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/fires")
+    suspend fun listConversationScheduleFires(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("scheduleUk") scheduleUk: kotlin.String, @Query("page") page: kotlin.Int? = 0, @Query("size") size: kotlin.Int? = 20): Response<ConversationScheduleFirePage>
+
+    /**
+     * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules
+     * 查询会话日程 / List conversation schedules
+     * ### 使用场景 查看当前会话内的定时日程。  ### Use case List scheduled tasks inside the current conversation.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 只读，分页返回日程及最近一次触发。  ### Behavior and side effects Read-only; returns schedules and their latest fire in pages.  ### 后续调用 对目标日程调用暂停、恢复、编辑或取消。  ### Next step Pause, resume, edit, or cancel the target schedule.  ### 接口摘要 查询会话日程 / List conversation schedules  ### Operation summary 查询会话日程 / List conversation schedules
+     * Responses:
+     *  - 200: 查询会话日程 / List conversation schedules 的成功响应。 / Successful response for listConversationSchedules.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param page 分页信息 / page metadata。 (optional, default to 0)
+     * @param size 单页记录数。 / Number of records per page. (optional, default to 20)
+     * @param includeTerminal 字段 includeTerminal / include terminal field。 (optional, default to false)
+     * @return [ConversationSchedulePage]
+     */
+    @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules")
+    suspend fun listConversationSchedules(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Query("page") page: kotlin.Int? = 0, @Query("size") size: kotlin.Int? = 20, @Query("includeTerminal") includeTerminal: kotlin.Boolean? = false): Response<ConversationSchedulePage>
+
 
     /**
     * enum for parameter status
@@ -255,10 +401,11 @@ interface ConversationsApi {
      * @param keyword 标题或正文检索关键字。 / Title or content search keyword. (optional)
      * @param groupFilter 字段 groupFilter / group filter field。 (optional, default to GroupFilter.ALL)
      * @param groupId groupFilter 为 GROUP 时必填。 / Required when groupFilter is GROUP. (optional)
+     * @param pinned 置顶筛选；为空表示不筛选。 / Pinned filter; empty means no filter. (optional)
      * @return [ConversationSummaryList]
      */
     @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations")
-    suspend fun listConversations(@Path("channelId") channelId: kotlin.String, @Query("current") current: kotlin.Int? = 0, @Query("size") size: kotlin.Int? = 30, @Query("status") status: StatusListConversations? = StatusListConversations.ACTIVE, @Query("keyword") keyword: kotlin.String? = null, @Query("groupFilter") groupFilter: GroupFilterListConversations? = GroupFilterListConversations.ALL, @Query("groupId") groupId: kotlin.Long? = null): Response<ConversationSummaryList>
+    suspend fun listConversations(@Path("channelId") channelId: kotlin.String, @Query("current") current: kotlin.Int? = 0, @Query("size") size: kotlin.Int? = 30, @Query("status") status: StatusListConversations? = StatusListConversations.ACTIVE, @Query("keyword") keyword: kotlin.String? = null, @Query("groupFilter") groupFilter: GroupFilterListConversations? = GroupFilterListConversations.ALL, @Query("groupId") groupId: kotlin.Long? = null, @Query("pinned") pinned: kotlin.Boolean? = null): Response<ConversationSummaryList>
 
     /**
      * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/unread
@@ -325,6 +472,29 @@ interface ConversationsApi {
     suspend fun moveConversationToGroup(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Body updateConversationGroupInput: UpdateConversationGroupInput): Response<ConversationMetadata>
 
     /**
+     * POST api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/pause
+     * 暂停日程 / Pause a conversation schedule
+     * ### 使用场景 暂停仍在生效的日程。  ### Use case Pause a schedule that is still active.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 撤销后续触发；可携带 expectedRevision 做乐观并发。  ### Behavior and side effects Revokes future fires; expectedRevision enables optimistic concurrency.  ### 后续调用 需要时调用恢复接口重新授权触发。  ### Next step Call resume to re-authorize fires when needed.  ### 接口摘要 暂停日程 / Pause a conversation schedule  ### Operation summary 暂停日程 / Pause a conversation schedule
+     * Responses:
+     *  - 201: 暂停日程 / Pause a conversation schedule 的成功响应。 / Successful response for pauseConversationSchedule.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param pauseConversationScheduleInput 暂停日程 / Pause a conversation schedule 的 JSON 请求参数。 / JSON request parameters for pauseConversationSchedule.
+     * @return [ConversationSchedule]
+     */
+    @POST("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/pause")
+    suspend fun pauseConversationSchedule(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("scheduleUk") scheduleUk: kotlin.String, @Body pauseConversationScheduleInput: PauseConversationScheduleInput): Response<ConversationSchedule>
+
+    /**
      * POST api/agents/channel/openapi/v1/{channelId}/chat/conversations/activity/query
      * 批量查询会话活动 / Query conversation activities
      * ### 使用场景 批量刷新多个会话的执行与未读状态。  ### Use case Refresh execution and unread state for multiple conversations in one request.  ### 前置条件 已持有最多 1000 个当前用户的会话 ID。  ### Prerequisites Up to 1000 conversation IDs for the current user are available.  ### 行为与副作用 只读，返回每个会话的活动投影。  ### Behavior and side effects Read-only and returns an activity projection per conversation.  ### 后续调用 更新列表状态并恢复必要的流。  ### Next step Update list state and recover any required streams.  ### 接口摘要 批量查询会话活动 / Query conversation activities  ### Operation summary 批量查询会话活动 / Query conversation activities
@@ -366,6 +536,52 @@ interface ConversationsApi {
      */
     @PATCH("api/agents/channel/openapi/v1/{channelId}/chat/conversation-groups/{groupId}")
     suspend fun renameConversationGroup(@Path("channelId") channelId: kotlin.String, @Path("groupId") groupId: kotlin.Long, @Body conversationGroupNameInput: ConversationGroupNameInput): Response<ConversationGroup>
+
+    /**
+     * POST api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/resume
+     * 恢复日程 / Resume a conversation schedule
+     * ### 使用场景 恢复已暂停的日程。  ### Use case Resume a paused schedule.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 重新计算下次触发并恢复调度。  ### Behavior and side effects Recomputes the next fire and restores scheduling.  ### 后续调用 用返回的 nextFireTime 展示下次触发。  ### Next step Display the next fire using the returned nextFireTime.  ### 接口摘要 恢复日程 / Resume a conversation schedule  ### Operation summary 恢复日程 / Resume a conversation schedule
+     * Responses:
+     *  - 201: 恢复日程 / Resume a conversation schedule 的成功响应。 / Successful response for resumeConversationSchedule.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param resumeConversationScheduleInput 恢复日程 / Resume a conversation schedule 的 JSON 请求参数。 / JSON request parameters for resumeConversationSchedule.
+     * @return [ConversationSchedule]
+     */
+    @POST("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}/resume")
+    suspend fun resumeConversationSchedule(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("scheduleUk") scheduleUk: kotlin.String, @Body resumeConversationScheduleInput: ResumeConversationScheduleInput): Response<ConversationSchedule>
+
+    /**
+     * PATCH api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}
+     * 编辑日程 / Update a conversation schedule
+     * ### 使用场景 修改日程的标题、正文或触发时间。  ### Use case Update a schedule&#39;s title, prompt, or fire time.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 至少修改一项；一次性与周期日程的时间字段不可混用。  ### Behavior and side effects At least one field must change; one-off and recurring schedules cannot mix time fields.  ### 后续调用 用返回的 revision 继续后续修改。  ### Next step Continue with the returned revision.  ### 接口摘要 编辑日程 / Update a conversation schedule  ### Operation summary 编辑日程 / Update a conversation schedule
+     * Responses:
+     *  - 200: 编辑日程 / Update a conversation schedule 的成功响应。 / Successful response for updateConversationSchedule.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param updateConversationScheduleInput 编辑日程 / Update a conversation schedule 的 JSON 请求参数。 / JSON request parameters for updateConversationSchedule.
+     * @return [ConversationSchedule]
+     */
+    @PATCH("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/schedules/{scheduleUk}")
+    suspend fun updateConversationSchedule(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("scheduleUk") scheduleUk: kotlin.String, @Body updateConversationScheduleInput: UpdateConversationScheduleInput): Response<ConversationSchedule>
 
     /**
      * PATCH api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/status

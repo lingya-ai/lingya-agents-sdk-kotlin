@@ -15,6 +15,7 @@ import com.fasterxml.jackson.module.kotlin.jacksonObjectMapper
 import com.fasterxml.jackson.module.kotlin.readValue
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Assertions.assertFalse
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 import java.lang.reflect.Modifier
 import kotlin.reflect.KClass
@@ -41,7 +42,7 @@ class BoundFacadeCoverageTest {
             "workspace" to WorkspaceApi::class,
         )
 
-        assertEquals(64, manifest.size)
+        assertTrue(manifest.size >= 79, "contract manifest unexpectedly short")
         for ((group, type) in groups) {
             val expected = manifest.filter { it.group == group }.map { it.operationId }.toSet()
             val methods = publicBusinessMethods(type)

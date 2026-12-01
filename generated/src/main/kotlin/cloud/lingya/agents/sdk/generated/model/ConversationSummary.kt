@@ -44,7 +44,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param lastUpdateTime 最后更新时间 / last update time。
  * @param title 标题 / title。
  * @param groupId 字段 groupId / group id field。
- * @param groupName 字段 groupName / group name field。
+ * @param groupName 字段 contentMd5 / content md5 field。
  */
 
 
@@ -115,7 +115,7 @@ data class ConversationSummary (
     @get:JsonProperty("groupId")
     val groupId: kotlin.Long? = null,
 
-    /* 字段 groupName / group name field。 */
+    /* 字段 contentMd5 / content md5 field。 */
     @param:JsonProperty("groupName")
     @get:JsonProperty("groupName")
     val groupName: kotlin.String? = null

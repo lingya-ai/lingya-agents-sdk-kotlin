@@ -3,7 +3,7 @@ plugins {
 }
 
 dependencies {
-    implementation("cloud.lingya:lingya-agents-sdk:1.0.0")
+    implementation("cloud.lingya:lingya-agents-sdk:1.1.0")
 }
 
 java {

@@ -23,14 +23,14 @@ public class BlockingInteractionsApi internal constructor(
      */
     public fun approvePlan(
         input: PlanApprovalInput,
-    ): OperationResult = runBlocking {
+    ): PlanApprovalResult = runBlocking {
         delegate.approvePlan(input)
     }
 
     public fun approvePlan(
         input: PlanApprovalInput,
         requestOptions: RequestOptions,
-    ): OperationResult = runBlocking { delegate.approvePlan(input, requestOptions) }
+    ): PlanApprovalResult = runBlocking { delegate.approvePlan(input, requestOptions) }
     /**
      * 查询计划审批状态 / Get plan approval status
      *

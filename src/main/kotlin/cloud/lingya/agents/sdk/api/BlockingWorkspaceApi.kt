@@ -71,4 +71,44 @@ public class BlockingWorkspaceApi internal constructor(
         path: kotlin.String,
         requestOptions: RequestOptions,
     ): PreSignedReadUrl = runBlocking { delegate.getWorkspaceFilePreview(conversationId, path, requestOptions) }
+    /**
+     * 查询工作区文件版本 / List workspace file versions
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param current 从 0 开始的页码。 / Zero-based page index.
+     * @param size 单页记录数。 / Number of records per page.
+     * @param orderBy 排序字段列表。 / Ordered list of sort fields.
+     * @param orderDirection 排序方向。 / Sort direction.
+     * @param orderNullHandling 空值排序策略。 / Null ordering strategy.
+     * @param keyword 标题或正文检索关键字。 / Title or content search keyword.
+     * @param path 工作区相对文件路径。 / Workspace-relative file path.
+     * @param includeDeleted 字段 includeDeleted / include deleted field。
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun listWorkspaceFileVersions(
+        conversationId: kotlin.String,
+        path: kotlin.String,
+        current: kotlin.Int? = null,
+        size: kotlin.Int? = 30,
+        orderBy: kotlin.collections.List<kotlin.String>? = null,
+        orderDirection: GeneratedWorkspaceApi.OrderDirectionListWorkspaceFileVersions? = GeneratedWorkspaceApi.OrderDirectionListWorkspaceFileVersions.ASC,
+        orderNullHandling: GeneratedWorkspaceApi.OrderNullHandlingListWorkspaceFileVersions? = GeneratedWorkspaceApi.OrderNullHandlingListWorkspaceFileVersions.NATIVE,
+        keyword: kotlin.String? = null,
+        includeDeleted: kotlin.Boolean? = true,
+    ): WorkspaceFileVersionPage = runBlocking {
+        delegate.listWorkspaceFileVersions(conversationId, path, current, size, orderBy, orderDirection, orderNullHandling, keyword, includeDeleted)
+    }
+
+    public fun listWorkspaceFileVersions(
+        conversationId: kotlin.String,
+        path: kotlin.String,
+        current: kotlin.Int? = null,
+        size: kotlin.Int? = 30,
+        orderBy: kotlin.collections.List<kotlin.String>? = null,
+        orderDirection: GeneratedWorkspaceApi.OrderDirectionListWorkspaceFileVersions? = GeneratedWorkspaceApi.OrderDirectionListWorkspaceFileVersions.ASC,
+        orderNullHandling: GeneratedWorkspaceApi.OrderNullHandlingListWorkspaceFileVersions? = GeneratedWorkspaceApi.OrderNullHandlingListWorkspaceFileVersions.NATIVE,
+        keyword: kotlin.String? = null,
+        includeDeleted: kotlin.Boolean? = true,
+        requestOptions: RequestOptions,
+    ): WorkspaceFileVersionPage = runBlocking { delegate.listWorkspaceFileVersions(conversationId, path, current, size, orderBy, orderDirection, orderNullHandling, keyword, includeDeleted, requestOptions) }
 }

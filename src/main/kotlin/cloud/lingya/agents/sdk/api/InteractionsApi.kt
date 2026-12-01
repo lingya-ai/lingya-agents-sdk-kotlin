@@ -30,11 +30,11 @@ public class InteractionsApi internal constructor(
      */
     public suspend fun approvePlan(
         input: PlanApprovalInput,
-    ): OperationResult = approvePlan(input, RequestOptions())
+    ): PlanApprovalResult = approvePlan(input, RequestOptions())
     public suspend fun approvePlan(
         input: PlanApprovalInput,
         requestOptions: RequestOptions,
-    ): OperationResult =
+    ): PlanApprovalResult =
         userClient.execute(requestOptions) { api -> api.interactions.approvePlan(channelId, input).bodyOrThrow() }
 
     /**

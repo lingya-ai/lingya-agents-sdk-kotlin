@@ -42,6 +42,8 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param nonFileArtifacts 字段 nonFileArtifacts / non file artifacts field。
  * @param messageContextUsageRatio 字段 messageContextUsageRatio / message context usage ratio field。
  * @param contextWindowUsage 字段 contextWindowUsage / context window usage field。
+ * @param conflictPaths 字段 conflictPaths / conflict paths field。
+ * @param createdTime 创建时间 / creation time。
  */
 
 
@@ -80,7 +82,17 @@ data class AiChatEndBriefEvent (
     /* 字段 contextWindowUsage / context window usage field。 */
     @param:JsonProperty("contextWindowUsage")
     @get:JsonProperty("contextWindowUsage")
-    val contextWindowUsage: ConversationContextUsage? = null
+    val contextWindowUsage: ConversationContextUsage? = null,
+
+    /* 字段 conflictPaths / conflict paths field。 */
+    @param:JsonProperty("conflictPaths")
+    @get:JsonProperty("conflictPaths")
+    val conflictPaths: kotlin.collections.List<kotlin.String>? = null,
+
+    /* 创建时间 / creation time。 */
+    @param:JsonProperty("createdTime")
+    @get:JsonProperty("createdTime")
+    val createdTime: java.time.OffsetDateTime? = null
 
 ) {
 

@@ -23,6 +23,7 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.CollaborationChildSummary
 import cloud.lingya.agents.sdk.generated.model.SubagentTask
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
@@ -36,6 +37,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param nextCursor 字段 nextCursor / next cursor field。
  * @param pollingRequired 字段 pollingRequired / polling required field。
  * @param hasUnreadTerminalResults 字段 hasUnreadTerminalResults / has unread terminal results field。
+ * @param collaborationChildren 字段 collaborationChildren / collaboration children field。
+ * @param collaborationPollingRequired 字段 collaborationPollingRequired / collaboration polling required field。
  */
 
 
@@ -64,7 +67,17 @@ data class SubagentTaskSync (
     /* 字段 hasUnreadTerminalResults / has unread terminal results field。 */
     @param:JsonProperty("hasUnreadTerminalResults")
     @get:JsonProperty("hasUnreadTerminalResults")
-    val hasUnreadTerminalResults: kotlin.Boolean
+    val hasUnreadTerminalResults: kotlin.Boolean,
+
+    /* 字段 collaborationChildren / collaboration children field。 */
+    @param:JsonProperty("collaborationChildren")
+    @get:JsonProperty("collaborationChildren")
+    val collaborationChildren: kotlin.collections.List<CollaborationChildSummary>? = null,
+
+    /* 字段 collaborationPollingRequired / collaboration polling required field。 */
+    @param:JsonProperty("collaborationPollingRequired")
+    @get:JsonProperty("collaborationPollingRequired")
+    val collaborationPollingRequired: kotlin.Boolean? = null
 
 ) {
 

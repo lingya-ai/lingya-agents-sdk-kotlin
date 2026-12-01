@@ -25,6 +25,7 @@ package cloud.lingya.agents.sdk.generated.model
 
 import cloud.lingya.agents.sdk.generated.model.AiChatFileRef
 import cloud.lingya.agents.sdk.generated.model.ChatModelSpec
+import cloud.lingya.agents.sdk.generated.model.ConversationReferenceInput
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -32,21 +33,24 @@ import com.fasterxml.jackson.annotation.JsonProperty
 /**
  * AiChatInput 的公开协议结构。 / Public contract for ai chat input.
  *
- * @param query 用户问题 / user query。
+ * @param query 用户消息内容；只上传附件时可为空串，query 与 files 至少一个非空。 / Message text; may be empty when sending attachments only. At least one of query or files must be non-empty.
  * @param conversationId 会话 ID / conversation ID。
  * @param chatModelSpec 字段 chatModelSpec / chat model spec field。
  * @param files 字段 files / files field。
  * @param planMode 计划模式；省略时沿用会话设置。 / Plan mode; omitted values preserve the conversation setting.
  * @param goalMode 创建新目标；不能与计划模式同时开启，目标正文最多 4000 字符。 / Create a goal; cannot be enabled together with plan mode, and the objective is limited to 4000 characters.
+ * @param referenceConversations 本条消息显式引用的历史会话；只表达意图，不授予读取权限。 / Historical conversations explicitly referenced by this message; intent only and grants no read access.
+ * @param conversationGroupId 字段 conversationGroupId / conversation group id field。
+ * @param clientMessageId 字段 clientMessageId / client message id field。
  */
 
 
 data class AiChatInput (
 
-    /* 用户问题 / user query。 */
+    /* 用户消息内容；只上传附件时可为空串，query 与 files 至少一个非空。 / Message text; may be empty when sending attachments only. At least one of query or files must be non-empty. */
     @param:JsonProperty("query")
     @get:JsonProperty("query")
-    val query: kotlin.String,
+    val query: kotlin.String? = null,
 
     /* 会话 ID / conversation ID。 */
     @param:JsonProperty("conversationId")
@@ -71,7 +75,22 @@ data class AiChatInput (
     /* 创建新目标；不能与计划模式同时开启，目标正文最多 4000 字符。 / Create a goal; cannot be enabled together with plan mode, and the objective is limited to 4000 characters. */
     @param:JsonProperty("goalMode")
     @get:JsonProperty("goalMode")
-    val goalMode: kotlin.Boolean? = null
+    val goalMode: kotlin.Boolean? = null,
+
+    /* 本条消息显式引用的历史会话；只表达意图，不授予读取权限。 / Historical conversations explicitly referenced by this message; intent only and grants no read access. */
+    @param:JsonProperty("referenceConversations")
+    @get:JsonProperty("referenceConversations")
+    val referenceConversations: kotlin.collections.List<ConversationReferenceInput>? = null,
+
+    /* 字段 conversationGroupId / conversation group id field。 */
+    @param:JsonProperty("conversationGroupId")
+    @get:JsonProperty("conversationGroupId")
+    val conversationGroupId: kotlin.Long? = null,
+
+    /* 字段 clientMessageId / client message id field。 */
+    @param:JsonProperty("clientMessageId")
+    @get:JsonProperty("clientMessageId")
+    val clientMessageId: kotlin.String? = null
 
 ) {
 

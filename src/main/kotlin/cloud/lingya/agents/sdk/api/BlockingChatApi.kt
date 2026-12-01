@@ -240,5 +240,21 @@ public class BlockingChatApi internal constructor(
         input: AgentGoalRefInput,
         requestOptions: RequestOptions,
     ): AgentGoal = runBlocking { delegate.clearGoal(conversationId, input, requestOptions) }
+    /**
+     * 转写已上传音频 / Transcribe an uploaded audio file
+     *
+     * @param input 转写已上传音频 / Transcribe an uploaded audio file 的强类型请求体。 / Typed request body for transcribeSpeech.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun transcribeSpeech(
+        input: SpeechTranscriptionInput,
+    ): SpeechTranscription = runBlocking {
+        delegate.transcribeSpeech(input)
+    }
+
+    public fun transcribeSpeech(
+        input: SpeechTranscriptionInput,
+        requestOptions: RequestOptions,
+    ): SpeechTranscription = runBlocking { delegate.transcribeSpeech(input, requestOptions) }
     @JvmOverloads public fun subscribeChatEvents(conversationId: String, input: AiChatStreamInput, transport: String = "sse", requestOptions: RequestOptions = RequestOptions()): cloud.lingya.agents.sdk.ChatSubscription = delegate.subscribeChatEvents(conversationId, input, transport, requestOptions)
 }

@@ -36,6 +36,7 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param contentMd5 字段 contentMd5 / content md5 field。
  * @param fileId 文件 ID / file ID。
  * @param sizeBytes 实际文件大小（字节） / actual file size in bytes。
+ * @param metadata 字段 metadata / metadata field。
  */
 
 
@@ -64,7 +65,12 @@ data class GeneratePreSignedUrlInput (
     /* 实际文件大小（字节） / actual file size in bytes。 */
     @param:JsonProperty("sizeBytes")
     @get:JsonProperty("sizeBytes")
-    val sizeBytes: kotlin.Long? = null
+    val sizeBytes: kotlin.Long? = null,
+
+    /* 字段 metadata / metadata field。 */
+    @param:JsonProperty("metadata")
+    @get:JsonProperty("metadata")
+    val metadata: kotlin.collections.Map<kotlin.String, kotlin.Any>? = null
 
 ) {
 

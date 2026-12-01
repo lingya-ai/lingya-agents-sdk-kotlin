@@ -72,6 +72,7 @@ public class BlockingConversationsApi internal constructor(
      * @param keyword 标题或正文检索关键字。 / Title or content search keyword.
      * @param groupFilter 字段 groupFilter / group filter field。
      * @param groupId groupFilter 为 GROUP 时必填。 / Required when groupFilter is GROUP.
+     * @param pinned 置顶筛选；为空表示不筛选。 / Pinned filter; empty means no filter.
      * @return 契约定义的强类型响应。 / The typed response defined by the contract.
      */
     public fun listConversations(
@@ -81,8 +82,9 @@ public class BlockingConversationsApi internal constructor(
         keyword: kotlin.String? = null,
         groupFilter: GeneratedConversationsApi.GroupFilterListConversations? = GeneratedConversationsApi.GroupFilterListConversations.ALL,
         groupId: kotlin.Long? = null,
+        pinned: kotlin.Boolean? = null,
     ): ConversationSummaryList = runBlocking {
-        delegate.listConversations(current, size, status, keyword, groupFilter, groupId)
+        delegate.listConversations(current, size, status, keyword, groupFilter, groupId, pinned)
     }
 
     public fun listConversations(
@@ -92,8 +94,9 @@ public class BlockingConversationsApi internal constructor(
         keyword: kotlin.String? = null,
         groupFilter: GeneratedConversationsApi.GroupFilterListConversations? = GeneratedConversationsApi.GroupFilterListConversations.ALL,
         groupId: kotlin.Long? = null,
+        pinned: kotlin.Boolean? = null,
         requestOptions: RequestOptions,
-    ): ConversationSummaryList = runBlocking { delegate.listConversations(current, size, status, keyword, groupFilter, groupId, requestOptions) }
+    ): ConversationSummaryList = runBlocking { delegate.listConversations(current, size, status, keyword, groupFilter, groupId, pinned, requestOptions) }
     /**
      * 查询活动会话 / List active conversations
      *
@@ -305,4 +308,199 @@ public class BlockingConversationsApi internal constructor(
         input: UpdateConversationGroupInput,
         requestOptions: RequestOptions,
     ): ConversationMetadata = runBlocking { delegate.moveConversationToGroup(conversationId, input, requestOptions) }
+    /**
+     * 查询会话日程 / List conversation schedules
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param page 分页信息 / page metadata。
+     * @param size 单页记录数。 / Number of records per page.
+     * @param includeTerminal 字段 includeTerminal / include terminal field。
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun listConversationSchedules(
+        conversationId: kotlin.String,
+        page: kotlin.Int? = 0,
+        size: kotlin.Int? = 20,
+        includeTerminal: kotlin.Boolean? = false,
+    ): ConversationSchedulePage = runBlocking {
+        delegate.listConversationSchedules(conversationId, page, size, includeTerminal)
+    }
+
+    public fun listConversationSchedules(
+        conversationId: kotlin.String,
+        page: kotlin.Int? = 0,
+        size: kotlin.Int? = 20,
+        includeTerminal: kotlin.Boolean? = false,
+        requestOptions: RequestOptions,
+    ): ConversationSchedulePage = runBlocking { delegate.listConversationSchedules(conversationId, page, size, includeTerminal, requestOptions) }
+    /**
+     * 读取日程详情 / Get a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun getConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+    ): ConversationSchedule = runBlocking {
+        delegate.getConversationSchedule(conversationId, scheduleUk)
+    }
+
+    public fun getConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule = runBlocking { delegate.getConversationSchedule(conversationId, scheduleUk, requestOptions) }
+    /**
+     * 编辑日程 / Update a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param input 编辑日程 / Update a conversation schedule 的强类型请求体。 / Typed request body for updateConversationSchedule.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun updateConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: UpdateConversationScheduleInput,
+    ): ConversationSchedule = runBlocking {
+        delegate.updateConversationSchedule(conversationId, scheduleUk, input)
+    }
+
+    public fun updateConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: UpdateConversationScheduleInput,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule = runBlocking { delegate.updateConversationSchedule(conversationId, scheduleUk, input, requestOptions) }
+    /**
+     * 查询日程触发记录 / List schedule fire history
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param page 分页信息 / page metadata。
+     * @param size 单页记录数。 / Number of records per page.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun listConversationScheduleFires(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        page: kotlin.Int? = 0,
+        size: kotlin.Int? = 20,
+    ): ConversationScheduleFirePage = runBlocking {
+        delegate.listConversationScheduleFires(conversationId, scheduleUk, page, size)
+    }
+
+    public fun listConversationScheduleFires(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        page: kotlin.Int? = 0,
+        size: kotlin.Int? = 20,
+        requestOptions: RequestOptions,
+    ): ConversationScheduleFirePage = runBlocking { delegate.listConversationScheduleFires(conversationId, scheduleUk, page, size, requestOptions) }
+    /**
+     * 暂停日程 / Pause a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param input 暂停日程 / Pause a conversation schedule 的强类型请求体。 / Typed request body for pauseConversationSchedule.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun pauseConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: PauseConversationScheduleInput,
+    ): ConversationSchedule = runBlocking {
+        delegate.pauseConversationSchedule(conversationId, scheduleUk, input)
+    }
+
+    public fun pauseConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: PauseConversationScheduleInput,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule = runBlocking { delegate.pauseConversationSchedule(conversationId, scheduleUk, input, requestOptions) }
+    /**
+     * 恢复日程 / Resume a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param input 恢复日程 / Resume a conversation schedule 的强类型请求体。 / Typed request body for resumeConversationSchedule.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun resumeConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: ResumeConversationScheduleInput,
+    ): ConversationSchedule = runBlocking {
+        delegate.resumeConversationSchedule(conversationId, scheduleUk, input)
+    }
+
+    public fun resumeConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: ResumeConversationScheduleInput,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule = runBlocking { delegate.resumeConversationSchedule(conversationId, scheduleUk, input, requestOptions) }
+    /**
+     * 取消日程 / Cancel a conversation schedule
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param scheduleUk 字段 scheduleUk / schedule uk field。
+     * @param input 取消日程 / Cancel a conversation schedule 的强类型请求体。 / Typed request body for cancelConversationSchedule.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun cancelConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: CancelConversationScheduleInput,
+    ): ConversationSchedule = runBlocking {
+        delegate.cancelConversationSchedule(conversationId, scheduleUk, input)
+    }
+
+    public fun cancelConversationSchedule(
+        conversationId: kotlin.String,
+        scheduleUk: kotlin.String,
+        input: CancelConversationScheduleInput,
+        requestOptions: RequestOptions,
+    ): ConversationSchedule = runBlocking { delegate.cancelConversationSchedule(conversationId, scheduleUk, input, requestOptions) }
+    /**
+     * 查询可引用会话 / List referenceable conversations
+     *
+     * @param currentConversationId 字段 currentConversationId / current conversation id field。
+     * @param query 用户问题 / user query。
+     * @param limit 字段 limit / limit field。
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun listConversationReferenceCandidates(
+        currentConversationId: kotlin.String? = null,
+        query: kotlin.String? = null,
+        limit: kotlin.Int? = 20,
+    ): ConversationReferenceCandidateList = runBlocking {
+        delegate.listConversationReferenceCandidates(currentConversationId, query, limit)
+    }
+
+    public fun listConversationReferenceCandidates(
+        currentConversationId: kotlin.String? = null,
+        query: kotlin.String? = null,
+        limit: kotlin.Int? = 20,
+        requestOptions: RequestOptions,
+    ): ConversationReferenceCandidateList = runBlocking { delegate.listConversationReferenceCandidates(currentConversationId, query, limit, requestOptions) }
+    /**
+     * 读取执行状态 / Get conversation execution state
+     *
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun getConversationExecution(
+        conversationId: kotlin.String,
+    ): ConversationExecutionState = runBlocking {
+        delegate.getConversationExecution(conversationId)
+    }
+
+    public fun getConversationExecution(
+        conversationId: kotlin.String,
+        requestOptions: RequestOptions,
+    ): ConversationExecutionState = runBlocking { delegate.getConversationExecution(conversationId, requestOptions) }
 }

@@ -235,5 +235,20 @@ public class ChatApi internal constructor(
     ): AgentGoal =
         userClient.execute(requestOptions) { api -> api.chat.clearGoal(channelId, conversationId, input).bodyOrThrow() }
 
+    /**
+     * 转写已上传音频 / Transcribe an uploaded audio file
+     *
+     * @param input 转写已上传音频 / Transcribe an uploaded audio file 的强类型请求体。 / Typed request body for transcribeSpeech.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public suspend fun transcribeSpeech(
+        input: SpeechTranscriptionInput,
+    ): SpeechTranscription = transcribeSpeech(input, RequestOptions())
+    public suspend fun transcribeSpeech(
+        input: SpeechTranscriptionInput,
+        requestOptions: RequestOptions,
+    ): SpeechTranscription =
+        userClient.execute(requestOptions) { api -> api.chat.transcribeSpeech(channelId, input).bodyOrThrow() }
+
     public fun subscribeChatEvents(conversationId: String, input: AiChatStreamInput, transport: String = "sse", requestOptions: RequestOptions = RequestOptions()): cloud.lingya.agents.sdk.ChatSubscription = userClient.subscribeChatEventsInternal(conversationId, input, transport, requestOptions)
 }

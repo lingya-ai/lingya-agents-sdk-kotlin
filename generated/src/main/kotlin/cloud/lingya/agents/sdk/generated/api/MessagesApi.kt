@@ -7,9 +7,13 @@ import okhttp3.RequestBody
 import com.fasterxml.jackson.annotation.JsonProperty
 
 import cloud.lingya.agents.sdk.generated.model.AgentAsyncTaskSync
+import cloud.lingya.agents.sdk.generated.model.AgentQueueActionInput
+import cloud.lingya.agents.sdk.generated.model.AiChatEventsBatch
+import cloud.lingya.agents.sdk.generated.model.AiChatEventsBatchInput
 import cloud.lingya.agents.sdk.generated.model.AsyncTask
 import cloud.lingya.agents.sdk.generated.model.AsyncTaskPage
 import cloud.lingya.agents.sdk.generated.model.CodeMessage
+import cloud.lingya.agents.sdk.generated.model.CollaborationChildConversation
 import cloud.lingya.agents.sdk.generated.model.ConversationMessage
 import cloud.lingya.agents.sdk.generated.model.ConversationMessagePage
 import cloud.lingya.agents.sdk.generated.model.ConversationMessageSync
@@ -63,6 +67,76 @@ interface MessagesApi {
      */
     @DELETE("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/{messageId}/queue")
     suspend fun cancelQueuedMessage(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("messageId") messageId: kotlin.String): Response<ConversationMessage>
+
+
+    /**
+    * enum for parameter orderDirection
+    */
+    enum class OrderDirectionGetCollaborationChildConversation(val value: kotlin.String) {
+            @JsonProperty(value = "ASC") ASC("ASC"),
+            @JsonProperty(value = "DESC") DESC("DESC"),
+    }
+
+
+    /**
+    * enum for parameter orderNullHandling
+    */
+    enum class OrderNullHandlingGetCollaborationChildConversation(val value: kotlin.String) {
+            @JsonProperty(value = "NATIVE") NATIVE("NATIVE"),
+            @JsonProperty(value = "NULLS_FIRST") NULLS_FIRST("NULLS_FIRST"),
+            @JsonProperty(value = "NULLS_LAST") NULLS_LAST("NULLS_LAST"),
+    }
+
+    /**
+     * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}
+     * 读取协作子会话 / Get a collaboration child conversation
+     * ### 使用场景 读取直接协作子会话的摘要与消息分页。  ### Use case Read the summary and message page of a direct collaboration child.  ### 前置条件 父会话属于当前用户，且子会话是它的直接协作子级。  ### Prerequisites The parent conversation belongs to the current user and the child is its direct collaboration child.  ### 行为与副作用 只读。  ### Behavior and side effects Read-only.  ### 后续调用 用 events/batch 或 messages/sync 继续恢复子会话。  ### Next step Continue recovering the child with events/batch or messages/sync.  ### 接口摘要 读取协作子会话 / Get a collaboration child conversation  ### Operation summary 读取协作子会话 / Get a collaboration child conversation
+     * Responses:
+     *  - 200: 读取协作子会话 / Get a collaboration child conversation 的成功响应。 / Successful response for getCollaborationChildConversation.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param childConversationId 字段 childConversationId / child conversation id field。
+     * @param current 从 0 开始的页码。 / Zero-based page index. (optional)
+     * @param size 单页记录数。 / Number of records per page. (optional, default to 30)
+     * @param orderBy 排序字段列表。 / Ordered list of sort fields. (optional)
+     * @param orderDirection 排序方向。 / Sort direction. (optional, default to OrderDirection.ASC)
+     * @param orderNullHandling 空值排序策略。 / Null ordering strategy. (optional, default to OrderNullHandling.NATIVE)
+     * @param keyword 标题或正文检索关键字。 / Title or content search keyword. (optional)
+     * @return [CollaborationChildConversation]
+     */
+    @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}")
+    suspend fun getCollaborationChildConversation(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("childConversationId") childConversationId: kotlin.String, @Query("current") current: kotlin.Int? = null, @Query("size") size: kotlin.Int? = 30, @Query("orderBy") orderBy: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null, @Query("orderDirection") orderDirection: OrderDirectionGetCollaborationChildConversation? = OrderDirectionGetCollaborationChildConversation.ASC, @Query("orderNullHandling") orderNullHandling: OrderNullHandlingGetCollaborationChildConversation? = OrderNullHandlingGetCollaborationChildConversation.NATIVE, @Query("keyword") keyword: kotlin.String? = null): Response<CollaborationChildConversation>
+
+    /**
+     * POST api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}/events/batch
+     * 批量读取协作子会话事件 / Get collaboration child events in batch
+     * ### 使用场景 批量读取协作子会话已持久化事件。  ### Use case Read persisted events of a collaboration child in batch.  ### 前置条件 conversationId 必须与路径中的子会话一致。  ### Prerequisites conversationId must match the child conversation in the path.  ### 行为与副作用 只读，并返回跳过项。  ### Behavior and side effects Read-only and reports skipped entries.  ### 后续调用 按 messageId 合并事件并处理 skipped。  ### Next step Merge events by messageId and handle skipped entries.  ### 接口摘要 批量读取协作子会话事件 / Get collaboration child events in batch  ### Operation summary 批量读取协作子会话事件 / Get collaboration child events in batch
+     * Responses:
+     *  - 201: 批量读取协作子会话事件 / Get collaboration child events in batch 的成功响应。 / Successful response for getCollaborationChildEventsBatch.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param childConversationId 字段 childConversationId / child conversation id field。
+     * @param aiChatEventsBatchInput 批量读取协作子会话事件 / Get collaboration child events in batch 的 JSON 请求参数。 / JSON request parameters for getCollaborationChildEventsBatch.
+     * @return [AiChatEventsBatch]
+     */
+    @POST("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}/events/batch")
+    suspend fun getCollaborationChildEventsBatch(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("childConversationId") childConversationId: kotlin.String, @Body aiChatEventsBatchInput: AiChatEventsBatchInput): Response<AiChatEventsBatch>
 
     /**
      * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/async-tasks/{asyncTaskId}
@@ -293,6 +367,30 @@ interface MessagesApi {
     suspend fun listConversationSubagents(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Query("current") current: kotlin.Int? = null, @Query("size") size: kotlin.Int? = 30, @Query("orderBy") orderBy: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null, @Query("orderDirection") orderDirection: OrderDirectionListConversationSubagents? = OrderDirectionListConversationSubagents.ASC, @Query("orderNullHandling") orderNullHandling: OrderNullHandlingListConversationSubagents? = OrderNullHandlingListConversationSubagents.NATIVE, @Query("keyword") keyword: kotlin.String? = null, @Query("status") status: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null): Response<SubagentTaskPage>
 
     /**
+     * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}/messages/sync
+     * 增量同步协作子会话消息 / Sync collaboration child messages
+     * ### 使用场景 增量同步协作子会话新增消息。  ### Use case Incrementally sync new messages of a collaboration child.  ### 前置条件 父会话与子会话关系有效。  ### Prerequisites The parent-child relationship is valid.  ### 行为与副作用 只读；无新增时保留原游标。  ### Behavior and side effects Read-only; retain the cursor when nothing is new.  ### 后续调用 保存 nextMessageId 用于下次同步。  ### Next step Save nextMessageId for the next sync.  ### 接口摘要 增量同步协作子会话消息 / Sync collaboration child messages  ### Operation summary 增量同步协作子会话消息 / Sync collaboration child messages
+     * Responses:
+     *  - 200: 增量同步协作子会话消息 / Sync collaboration child messages 的成功响应。 / Successful response for syncCollaborationChildMessages.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param childConversationId 字段 childConversationId / child conversation id field。
+     * @param afterMessageId 通知消息同步游标。 / Notification-message sync cursor. (optional)
+     * @param size 单页记录数。 / Number of records per page. (optional, default to 50)
+     * @return [ConversationMessageSync]
+     */
+    @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}/messages/sync")
+    suspend fun syncCollaborationChildMessages(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("childConversationId") childConversationId: kotlin.String, @Query("afterMessageId") afterMessageId: kotlin.String? = null, @Query("size") size: kotlin.Int? = 50): Response<ConversationMessageSync>
+
+    /**
      * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/async-tasks/sync
      * 增量同步异步任务 / Sync asynchronous task updates
      * ### 使用场景 增量读取活动异步任务和游标之后的通知消息。  ### Use case Incrementally read active asynchronous tasks and notification messages after a cursor.  ### 前置条件 渠道凭证和外部用户已配置，目标资源属于当前用户。  ### Prerequisites Channel credentials and the external user are configured, and the target resource belongs to that user.  ### 行为与副作用 只读；返回活动任务、通知消息和下一消息游标。  ### Behavior and side effects Read-only; returns active tasks, notification messages, and the next message cursor.  ### 后续调用 保存 nextMessageId；pollingRequired 为 true 时继续同步。  ### Next step Save nextMessageId and continue syncing when pollingRequired is true.  ### 接口摘要 增量同步异步任务 / Sync asynchronous task updates  ### Operation summary 增量同步异步任务 / Sync asynchronous task updates
@@ -360,5 +458,28 @@ interface MessagesApi {
      */
     @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/subagents/sync")
     suspend fun syncConversationSubagents(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Query("cursor") cursor: kotlin.String? = null, @Query("size") size: kotlin.Int? = 50): Response<SubagentTaskSync>
+
+    /**
+     * PATCH api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/{messageId}/queue
+     * 调整排队消息 / Update a queued message
+     * ### 使用场景 把排队中的消息改为插队执行。  ### Use case Turn a queued message into an in-flight steering message.  ### 前置条件 消息仍在队列中，且会话存在可插入的活动回合。  ### Prerequisites The message is still queued and the conversation has an active turn to steer.  ### 行为与副作用 只支持 STEER；状态仍为排队，装载后才离开队列。  ### Behavior and side effects Only STEER is supported; the message stays queued until it is loaded.  ### 后续调用 继续监听 SSE 观察插队事件与后续执行。  ### Next step Keep listening to SSE for the steer event and subsequent execution.  ### 接口摘要 调整排队消息 / Update a queued message  ### Operation summary 调整排队消息 / Update a queued message
+     * Responses:
+     *  - 200: 调整排队消息 / Update a queued message 的成功响应。 / Successful response for updateQueuedMessage.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param messageId 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+     * @param agentQueueActionInput 调整排队消息 / Update a queued message 的 JSON 请求参数。 / JSON request parameters for updateQueuedMessage.
+     * @return [ConversationMessage]
+     */
+    @PATCH("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/{messageId}/queue")
+    suspend fun updateQueuedMessage(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("messageId") messageId: kotlin.String, @Body agentQueueActionInput: AgentQueueActionInput): Response<ConversationMessage>
 
 }
