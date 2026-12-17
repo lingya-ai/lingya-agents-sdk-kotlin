@@ -27,6 +27,7 @@ import cloud.lingya.agents.sdk.generated.model.AgentGoalConfig
 import cloud.lingya.agents.sdk.generated.model.AgentsSpeechConfig
 import cloud.lingya.agents.sdk.generated.model.AttachmentExtension
 import cloud.lingya.agents.sdk.generated.model.ConversationScheduleConfig
+import cloud.lingya.agents.sdk.generated.model.ImageToolsetFrontendCapabilities
 import cloud.lingya.agents.sdk.generated.model.ModelConfig
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
@@ -41,6 +42,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param conversationSchedule 字段 conversationSchedule / conversation schedule field。
  * @param speech 字段 speech / speech field。
  * @param asrConfigId 字段 asrConfigId / asr config id field。
+ * @param imageToolsetCapabilities 字段 imageToolsetCapabilities / image toolset capabilities field。
  * @param goal 字段 goal / goal field。
  */
 
@@ -76,6 +78,11 @@ data class AgentsConfig (
     @param:JsonProperty("asrConfigId")
     @get:JsonProperty("asrConfigId")
     val asrConfigId: kotlin.Long? = null,
+
+    /* 字段 imageToolsetCapabilities / image toolset capabilities field。 */
+    @param:JsonProperty("imageToolsetCapabilities")
+    @get:JsonProperty("imageToolsetCapabilities")
+    val imageToolsetCapabilities: ImageToolsetFrontendCapabilities? = null,
 
     /* 字段 goal / goal field。 */
     @param:JsonProperty("goal")

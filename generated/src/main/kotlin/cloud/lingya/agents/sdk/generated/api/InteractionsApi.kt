@@ -6,6 +6,9 @@ import retrofit2.Response
 import okhttp3.RequestBody
 import com.fasterxml.jackson.annotation.JsonProperty
 
+import cloud.lingya.agents.sdk.generated.model.ClientToolCallStatusOutput
+import cloud.lingya.agents.sdk.generated.model.ClientToolResultInput
+import cloud.lingya.agents.sdk.generated.model.ClientToolResultOutput
 import cloud.lingya.agents.sdk.generated.model.CodeMessage
 import cloud.lingya.agents.sdk.generated.model.OperationResult
 import cloud.lingya.agents.sdk.generated.model.PlanApprovalInput
@@ -57,6 +60,29 @@ interface InteractionsApi {
      */
     @POST("api/agents/channel/openapi/v1/{channelId}/chat/plan/approve")
     suspend fun approvePlan(@Path("channelId") channelId: kotlin.String, @Body planApprovalInput: PlanApprovalInput): Response<PlanApprovalResult>
+
+    /**
+     * GET api/agents/channel/openapi/v1/{channelId}/chat/client-tool/{callId}/status
+     * 查询客户端工具挂起状态 / Get client-tool call status
+     * ### 使用场景 断线重连或页面刷新回放历史事件时，按 callId 确认该客户端工具调用是否仍处于等待状态（pending&#x3D;true）。  ### Use case Verify whether a client-tool call is still pending after reconnecting or replaying history before executing it locally.  ### 前置条件 有效渠道身份；会话资源必须属于当前用户。  ### Prerequisites Valid channel identity; conversation resources must belong to the current user.  ### 行为与副作用 断线重连或页面刷新回放历史事件时，按 callId 确认该客户端工具调用是否仍处于等待状态（pending&#x3D;true）。  ### Behavior and side effects Verify whether a client-tool call is still pending after reconnecting or replaying history before executing it locally.  ### 后续调用 根据返回的权威状态更新客户端。  ### Next step Update the client using the returned authoritative state.  ### 接口摘要 查询客户端工具挂起状态 / Get client-tool call status  ### Operation summary 查询客户端工具挂起状态 / Get client-tool call status
+     * Responses:
+     *  - 200: 查询客户端工具挂起状态 / Get client-tool call status 的成功响应。 / Successful response for getClientToolStatus.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param callId 等待执行的客户端工具调用 ID。 / Pending client-tool call ID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param messageId 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+     * @return [ClientToolCallStatusOutput]
+     */
+    @GET("api/agents/channel/openapi/v1/{channelId}/chat/client-tool/{callId}/status")
+    suspend fun getClientToolStatus(@Path("channelId") channelId: kotlin.String, @Path("callId") callId: kotlin.String, @Query("conversationId") conversationId: kotlin.String, @Query("messageId") messageId: kotlin.String): Response<ClientToolCallStatusOutput>
 
     /**
      * GET api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages/{messageId}/plan/status
@@ -123,5 +149,26 @@ interface InteractionsApi {
      */
     @GET("api/agents/channel/openapi/v1/{channelId}/chat/user-input/{questionId}/status")
     suspend fun getUserInputStatus(@Path("channelId") channelId: kotlin.String, @Path("questionId") questionId: kotlin.String, @Query("conversationId") conversationId: kotlin.String, @Query("messageId") messageId: kotlin.String): Response<UserInputStatus>
+
+    /**
+     * POST api/agents/channel/openapi/v1/{channelId}/chat/client-tool/result
+     * 提交客户端工具执行结果 / Submit client-tool execution result
+     * ### 使用场景 将本地执行结果（及可选 updatedContext）以 200 OK 回传给服务端唤醒 Agent 推理；重复或超时提交返回 accepted&#x3D;false。  ### Use case Return the local client-tool execution result (and optional updatedContext) with 200 OK to resume Agent execution; duplicate or expired calls return accepted&#x3D;false.  ### 前置条件 有效渠道身份；会话资源必须属于当前用户。  ### Prerequisites Valid channel identity; conversation resources must belong to the current user.  ### 行为与副作用 将本地执行结果（及可选 updatedContext）以 200 OK 回传给服务端唤醒 Agent 推理；重复或超时提交返回 accepted&#x3D;false。  ### Behavior and side effects Return the local client-tool execution result (and optional updatedContext) with 200 OK to resume Agent execution; duplicate or expired calls return accepted&#x3D;false.  ### 后续调用 根据返回的权威状态更新客户端。  ### Next step Update the client using the returned authoritative state.  ### 接口摘要 提交客户端工具执行结果 / Submit client-tool execution result  ### Operation summary 提交客户端工具执行结果 / Submit client-tool execution result
+     * Responses:
+     *  - 200: 提交客户端工具执行结果 / Submit client-tool execution result 的成功响应。 / Successful response for submitClientToolResult.
+     *  - 401: 接口错误。 / API error.
+     *  - 403: 接口错误。 / API error.
+     *  - 413: 接口错误。 / API error.
+     *  - 422: 参数校验错误。 / Validation error.
+     *  - 429: 接口错误。 / API error.
+     *  - 500: 接口错误。 / API error.
+     *  - 503: 接口错误。 / API error.
+     *
+     * @param channelId Agent OpenAPI 渠道 UUID。 / Agent OpenAPI channel UUID.
+     * @param clientToolResultInput 提交客户端工具执行结果 / Submit client-tool execution result 的 JSON 请求参数。 / JSON request parameters for submitClientToolResult.
+     * @return [ClientToolResultOutput]
+     */
+    @POST("api/agents/channel/openapi/v1/{channelId}/chat/client-tool/result")
+    suspend fun submitClientToolResult(@Path("channelId") channelId: kotlin.String, @Body clientToolResultInput: ClientToolResultInput): Response<ClientToolResultOutput>
 
 }

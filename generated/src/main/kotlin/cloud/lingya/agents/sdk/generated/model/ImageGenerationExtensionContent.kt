@@ -23,6 +23,8 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.GeneratedImageItemInfo
+import cloud.lingya.agents.sdk.generated.model.ImageToolsetFrontendCapabilities
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -31,6 +33,9 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * ImageGenerationExtensionContent 的公开协议结构。 / Public contract for image generation extension content.
  *
  * @param fileId 文件 ID / file ID。
+ * @param fileIds 字段 fileIds / file ids field。
+ * @param items 字段 items / items field。
+ * @param capabilities 字段 capabilities / capabilities field。
  */
 
 
@@ -39,7 +44,22 @@ data class ImageGenerationExtensionContent (
     /* 文件 ID / file ID。 */
     @param:JsonProperty("fileId")
     @get:JsonProperty("fileId")
-    val fileId: kotlin.Long
+    val fileId: kotlin.Long,
+
+    /* 字段 fileIds / file ids field。 */
+    @param:JsonProperty("fileIds")
+    @get:JsonProperty("fileIds")
+    val fileIds: kotlin.collections.List<kotlin.Long>? = null,
+
+    /* 字段 items / items field。 */
+    @param:JsonProperty("items")
+    @get:JsonProperty("items")
+    val items: kotlin.collections.List<GeneratedImageItemInfo>? = null,
+
+    /* 字段 capabilities / capabilities field。 */
+    @param:JsonProperty("capabilities")
+    @get:JsonProperty("capabilities")
+    val capabilities: ImageToolsetFrontendCapabilities? = null
 
 ) {
 

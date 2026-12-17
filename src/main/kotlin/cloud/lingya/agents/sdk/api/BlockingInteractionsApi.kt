@@ -104,4 +104,42 @@ public class BlockingInteractionsApi internal constructor(
         messageId: kotlin.String,
         requestOptions: RequestOptions,
     ): PlanStatus = runBlocking { delegate.getMessagePlanStatus(conversationId, messageId, requestOptions) }
+    /**
+     * 查询客户端工具挂起状态 / Get client-tool call status
+     *
+     * @param callId 等待执行的客户端工具调用 ID。 / Pending client-tool call ID.
+     * @param conversationId 会话 ID；必须属于当前外部用户。 / Conversation ID owned by the current external user.
+     * @param messageId 用户消息 ID；必须属于指定会话。 / User-message ID owned by the specified conversation.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun getClientToolStatus(
+        callId: kotlin.String,
+        conversationId: kotlin.String,
+        messageId: kotlin.String,
+    ): ClientToolCallStatusOutput = runBlocking {
+        delegate.getClientToolStatus(callId, conversationId, messageId)
+    }
+
+    public fun getClientToolStatus(
+        callId: kotlin.String,
+        conversationId: kotlin.String,
+        messageId: kotlin.String,
+        requestOptions: RequestOptions,
+    ): ClientToolCallStatusOutput = runBlocking { delegate.getClientToolStatus(callId, conversationId, messageId, requestOptions) }
+    /**
+     * 提交客户端工具执行结果 / Submit client-tool execution result
+     *
+     * @param input 提交客户端工具执行结果 / Submit client-tool execution result 的强类型请求体。 / Typed request body for submitClientToolResult.
+     * @return 契约定义的强类型响应。 / The typed response defined by the contract.
+     */
+    public fun submitClientToolResult(
+        input: ClientToolResultInput,
+    ): ClientToolResultOutput = runBlocking {
+        delegate.submitClientToolResult(input)
+    }
+
+    public fun submitClientToolResult(
+        input: ClientToolResultInput,
+        requestOptions: RequestOptions,
+    ): ClientToolResultOutput = runBlocking { delegate.submitClientToolResult(input, requestOptions) }
 }

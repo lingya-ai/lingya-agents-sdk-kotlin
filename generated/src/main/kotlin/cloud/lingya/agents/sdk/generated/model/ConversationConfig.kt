@@ -24,6 +24,7 @@
 package cloud.lingya.agents.sdk.generated.model
 
 import cloud.lingya.agents.sdk.generated.model.ChatModelSpec
+import cloud.lingya.agents.sdk.generated.model.ImageToolsetFrontendCapabilities
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -33,6 +34,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param lastChatModelSpec 字段 lastChatModelSpec / last chat model spec field。
  * @param planMode 字段 planMode / plan mode field。
+ * @param imageToolsetCapabilities 字段 imageToolsetCapabilities / image toolset capabilities field。
  */
 
 
@@ -46,7 +48,12 @@ data class ConversationConfig (
     /* 字段 planMode / plan mode field。 */
     @param:JsonProperty("planMode")
     @get:JsonProperty("planMode")
-    val planMode: kotlin.Boolean = false
+    val planMode: kotlin.Boolean = false,
+
+    /* 字段 imageToolsetCapabilities / image toolset capabilities field。 */
+    @param:JsonProperty("imageToolsetCapabilities")
+    @get:JsonProperty("imageToolsetCapabilities")
+    val imageToolsetCapabilities: ImageToolsetFrontendCapabilities? = null
 
 ) {
 

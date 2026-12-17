@@ -23,6 +23,7 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.ImageEditIntent
 import cloud.lingya.agents.sdk.generated.model.MediaAttachment
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
@@ -35,6 +36,7 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param type 类型判别值 / type discriminator。
  * @param query 用户问题 / user query。
  * @param attachments 字段 attachments / attachments field。
+ * @param imageEditIntents 字段 imageEditIntents / image edit intents field。
  * @param executionType 字段 executionType / execution type field。
  * @param createdTime 创建时间 / creation time。
  */
@@ -56,6 +58,11 @@ data class AiChatUserQueryBriefEvent (
     @param:JsonProperty("attachments")
     @get:JsonProperty("attachments")
     val attachments: kotlin.collections.List<MediaAttachment>? = null,
+
+    /* 字段 imageEditIntents / image edit intents field。 */
+    @param:JsonProperty("imageEditIntents")
+    @get:JsonProperty("imageEditIntents")
+    val imageEditIntents: kotlin.collections.List<ImageEditIntent>? = null,
 
     /* 字段 executionType / execution type field。 */
     @param:JsonProperty("executionType")

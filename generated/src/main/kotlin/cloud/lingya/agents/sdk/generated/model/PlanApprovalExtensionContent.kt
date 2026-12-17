@@ -33,6 +33,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param previewFileId 字段 previewFileId / preview file id field。
  * @param serverNow 字段 serverNow / server now field。
  * @param approvalTimeoutAt 字段 approvalTimeoutAt / approval timeout at field。
+ * @param approved 字段 approved / approved field。
+ * @param feedback 字段 feedback / feedback field。
  */
 
 
@@ -51,7 +53,17 @@ data class PlanApprovalExtensionContent (
     /* 字段 approvalTimeoutAt / approval timeout at field。 */
     @param:JsonProperty("approvalTimeoutAt")
     @get:JsonProperty("approvalTimeoutAt")
-    val approvalTimeoutAt: java.time.OffsetDateTime
+    val approvalTimeoutAt: java.time.OffsetDateTime,
+
+    /* 字段 approved / approved field。 */
+    @param:JsonProperty("approved")
+    @get:JsonProperty("approved")
+    val approved: kotlin.Boolean? = null,
+
+    /* 字段 feedback / feedback field。 */
+    @param:JsonProperty("feedback")
+    @get:JsonProperty("feedback")
+    val feedback: kotlin.String? = null
 
 ) {
 

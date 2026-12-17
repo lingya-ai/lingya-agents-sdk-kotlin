@@ -106,4 +106,32 @@ class LifecycleTest {
             repeat(2) { assertEquals("xlt-openapi-token.fresh-${it + 1}", server.takeRequest().getHeader("Sec-WebSocket-Protocol")) }
         }
     }
+
+    @Test
+    fun `hmac websocket handshake includes OpenAPI signature headers`() = runBlocking {
+        MockWebServer().use { server ->
+            server.enqueue(MockResponse().withWebSocketUpgrade(object : WebSocketListener() {
+                override fun onClosing(webSocket: WebSocket, code: Int, reason: String) { webSocket.close(code, reason) }
+                override fun onOpen(webSocket: WebSocket, response: Response) {
+                    webSocket.send("""{"id":"m","event":"ready"}""")
+                    webSocket.send("""{"id":"m","event":"complete"}""")
+                }
+            }))
+            val dummyAk = "A".repeat(32)
+            val dummySk = "B".repeat(43)
+            val client = AgentsClient(server.url("/").toString(), "c", OpenApiCredentials(dummyAk, dummySk))
+            val user = client.forUser("user-1")
+            withTimeout(5000) {
+                val subscription = user.chat.subscribeChatEvents("conv-1", AiChatStreamInput("m"), "websocket", RequestOptions(timeoutMs = 2000))
+                assertTrue(subscription.events.toList().isEmpty())
+                assertEquals("complete", subscription.closed.await().reason)
+            }
+            val recorded = server.takeRequest()
+            assertEquals(dummyAk, recorded.getHeader("X-OpenAPI-AK"))
+            assertNotNull(recorded.getHeader("X-OpenAPI-Timestamp"))
+            assertNotNull(recorded.getHeader("X-OpenAPI-Nonce"))
+            assertNotNull(recorded.getHeader("X-OpenAPI-User"))
+            assertNotNull(recorded.getHeader("X-OpenAPI-Signature"))
+        }
+    }
 }

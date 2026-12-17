@@ -25,7 +25,10 @@ package cloud.lingya.agents.sdk.generated.model
 
 import cloud.lingya.agents.sdk.generated.model.AiChatFileRef
 import cloud.lingya.agents.sdk.generated.model.ChatModelSpec
+import cloud.lingya.agents.sdk.generated.model.ClientContextInput
+import cloud.lingya.agents.sdk.generated.model.ClientToolDefinitionInput
 import cloud.lingya.agents.sdk.generated.model.ConversationReferenceInput
+import cloud.lingya.agents.sdk.generated.model.ImageEditIntentInput
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -42,6 +45,9 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param referenceConversations 本条消息显式引用的历史会话；只表达意图，不授予读取权限。 / Historical conversations explicitly referenced by this message; intent only and grants no read access.
  * @param conversationGroupId 字段 conversationGroupId / conversation group id field。
  * @param clientMessageId 字段 clientMessageId / client message id field。
+ * @param imageEditIntents 结构化图片编辑意图列表（最多 16 条）。 / Structured image-edit intents (at most 16 items).
+ * @param clientTools 本回合可用的客户端工具定义；仅当前请求生效，不跨回合持久保存，且在计划模式/目标模式/插队模式下受限。 / Client-side tool definitions available for this turn only; not persisted across turns and restricted in plan, goal, and steer modes.
+ * @param clientContext 宿主当前状态快照（如表单值与修订号），每回合动态注入模型消息而不写入系统提示词。 / Current host state snapshot (such as form values and revision) injected dynamically per turn without mutating the system prompt.
  */
 
 
@@ -90,7 +96,22 @@ data class AiChatInput (
     /* 字段 clientMessageId / client message id field。 */
     @param:JsonProperty("clientMessageId")
     @get:JsonProperty("clientMessageId")
-    val clientMessageId: kotlin.String? = null
+    val clientMessageId: kotlin.String? = null,
+
+    /* 结构化图片编辑意图列表（最多 16 条）。 / Structured image-edit intents (at most 16 items). */
+    @param:JsonProperty("imageEditIntents")
+    @get:JsonProperty("imageEditIntents")
+    val imageEditIntents: kotlin.collections.List<ImageEditIntentInput>? = null,
+
+    /* 本回合可用的客户端工具定义；仅当前请求生效，不跨回合持久保存，且在计划模式/目标模式/插队模式下受限。 / Client-side tool definitions available for this turn only; not persisted across turns and restricted in plan, goal, and steer modes. */
+    @param:JsonProperty("clientTools")
+    @get:JsonProperty("clientTools")
+    val clientTools: kotlin.collections.List<ClientToolDefinitionInput>? = null,
+
+    /* 宿主当前状态快照（如表单值与修订号），每回合动态注入模型消息而不写入系统提示词。 / Current host state snapshot (such as form values and revision) injected dynamically per turn without mutating the system prompt. */
+    @param:JsonProperty("clientContext")
+    @get:JsonProperty("clientContext")
+    val clientContext: ClientContextInput? = null
 
 ) {
 

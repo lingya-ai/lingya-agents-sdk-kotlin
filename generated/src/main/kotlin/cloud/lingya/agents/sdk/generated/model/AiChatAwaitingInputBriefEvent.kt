@@ -39,8 +39,8 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param question 字段 question / question field。
  * @param options 字段 options / options field。
  * @param multiple 字段 multiple / multiple field。
- * @param serverNow 字段 serverNow / server now field。
  * @param timeoutSeconds 字段 timeoutSeconds / timeout seconds field。
+ * @param serverNow 字段 serverNow / server now field。
  * @param questionDetails 字段 questionDetails / question details field。
  */
 
@@ -82,15 +82,15 @@ data class AiChatAwaitingInputBriefEvent (
     @get:JsonProperty("multiple")
     val multiple: kotlin.Boolean,
 
-    /* 字段 serverNow / server now field。 */
-    @param:JsonProperty("serverNow")
-    @get:JsonProperty("serverNow")
-    val serverNow: java.time.OffsetDateTime,
-
     /* 字段 timeoutSeconds / timeout seconds field。 */
     @param:JsonProperty("timeoutSeconds")
     @get:JsonProperty("timeoutSeconds")
     val timeoutSeconds: kotlin.Long,
+
+    /* 字段 serverNow / server now field。 */
+    @param:JsonProperty("serverNow")
+    @get:JsonProperty("serverNow")
+    val serverNow: java.time.OffsetDateTime? = null,
 
     /* 字段 questionDetails / question details field。 */
     @param:JsonProperty("questionDetails")

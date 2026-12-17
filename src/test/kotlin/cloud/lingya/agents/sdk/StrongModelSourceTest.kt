@@ -26,6 +26,12 @@ class StrongModelSourceTest {
                     if (source.fileName.toString() == "GeneratePreSignedUrlInput.kt" && line.trim().startsWith("val metadata:")) return@mapIndexedNotNull null
                     // Object-storage form fields are a string-to-string map by protocol design.
                     if (source.fileName.toString() == "GeneratePreSignedUrlOutput.kt" && line.trim().startsWith("val formFields:")) return@mapIndexedNotNull null
+                    // Client-side tools carry caller-defined JSON Schema, arguments, state, and output maps.
+                    if (source.fileName.toString() == "ClientToolDefinitionInput.kt" && line.trim().startsWith("val inputSchema:")) return@mapIndexedNotNull null
+                    if (source.fileName.toString() == "ClientContextInput.kt" && line.trim().startsWith("val state:")) return@mapIndexedNotNull null
+                    if (source.fileName.toString() == "AiChatAwaitingClientActionBriefEvent.kt" && line.trim().startsWith("val arguments:")) return@mapIndexedNotNull null
+                    if (source.fileName.toString() == "ClientToolCallStatusOutput.kt" && line.trim().startsWith("val arguments:")) return@mapIndexedNotNull null
+                    if (source.fileName.toString() == "ClientToolResultInput.kt" && line.trim().startsWith("val output:")) return@mapIndexedNotNull null
                     forbidden.firstOrNull { (pattern) -> pattern.containsMatchIn(line) }
                         ?.let { (_, label) -> "$source:${index + 1}: $label" }
                 }
