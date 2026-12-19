@@ -23,9 +23,11 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.ThinkingLevel
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.fasterxml.jackson.annotation.JsonValue
 
 /**
  * ChatModelSpec 的公开协议结构。 / Public contract for chat model spec.
@@ -33,6 +35,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param keyGroupId 字段 keyGroupId / key group id field。
  * @param model 字段 model / model field。
  * @param thinking 字段 thinking / thinking field。
+ * @param thinkingLevel 字段 thinkingLevel / thinking level field。
  * @param stopSequences 字段 stopSequences / stop sequences field。
  * @param temperature 字段 temperature / temperature field。
  * @param maxTokens 字段 maxTokens / max tokens field。
@@ -59,6 +62,11 @@ data class ChatModelSpec (
     @param:JsonProperty("thinking")
     @get:JsonProperty("thinking")
     val thinking: kotlin.Boolean? = null,
+
+    /* 字段 thinkingLevel / thinking level field。 */
+    @param:JsonProperty("thinkingLevel")
+    @get:JsonProperty("thinkingLevel")
+    val thinkingLevel: ThinkingLevel? = null,
 
     /* 字段 stopSequences / stop sequences field。 */
     @param:JsonProperty("stopSequences")

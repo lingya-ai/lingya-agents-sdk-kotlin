@@ -94,11 +94,12 @@ data class SpeechTranscription (
     /**
      * 字段 provider / provider field。
      *
-     * Values: ONNX_SENSEVOICE,DEEPSEEK,unknown_default_open_api
+     * Values: onnx_sensevoice,deepseek,tencent_cloud,unknown_default_open_api
      */
     enum class Provider(@get:JsonValue val value: kotlin.String) {
-        @JsonProperty(value = "ONNX_SENSEVOICE") ONNX_SENSEVOICE("ONNX_SENSEVOICE"),
-        @JsonProperty(value = "DEEPSEEK") DEEPSEEK("DEEPSEEK"),
+        @JsonProperty(value = "onnx_sensevoice") onnx_sensevoice("onnx_sensevoice"),
+        @JsonProperty(value = "deepseek") deepseek("deepseek"),
+        @JsonProperty(value = "tencent_cloud") tencent_cloud("tencent_cloud"),
         @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
     }
 

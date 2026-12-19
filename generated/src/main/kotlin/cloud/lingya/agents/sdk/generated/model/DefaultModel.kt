@@ -23,15 +23,19 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.ThinkingLevel
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.fasterxml.jackson.annotation.JsonValue
 
 /**
  * DefaultModel 的公开协议结构。 / Public contract for default model.
  *
  * @param keyGroupId 字段 keyGroupId / key group id field。
  * @param model 字段 model / model field。
+ * @param thinking 字段 thinking / thinking field。
+ * @param thinkingLevel 字段 thinkingLevel / thinking level field。
  */
 
 
@@ -45,7 +49,17 @@ data class DefaultModel (
     /* 字段 model / model field。 */
     @param:JsonProperty("model")
     @get:JsonProperty("model")
-    val model: kotlin.String
+    val model: kotlin.String,
+
+    /* 字段 thinking / thinking field。 */
+    @param:JsonProperty("thinking")
+    @get:JsonProperty("thinking")
+    val thinking: kotlin.Boolean? = null,
+
+    /* 字段 thinkingLevel / thinking level field。 */
+    @param:JsonProperty("thinkingLevel")
+    @get:JsonProperty("thinkingLevel")
+    val thinkingLevel: ThinkingLevel? = null
 
 ) {
 

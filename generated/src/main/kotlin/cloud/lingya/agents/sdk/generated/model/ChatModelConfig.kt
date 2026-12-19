@@ -23,6 +23,7 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.ThinkingCapabilityConfig
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -39,6 +40,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param supportImage 字段 supportImage / support image field。
  * @param supportVideo 字段 supportVideo / support video field。
  * @param thinkingMode 字段 thinkingMode / thinking mode field。
+ * @param thinkingConfig 字段 thinkingConfig / thinking config field。
  */
 
 
@@ -87,7 +89,12 @@ data class ChatModelConfig (
     /* 字段 thinkingMode / thinking mode field。 */
     @param:JsonProperty("thinkingMode")
     @get:JsonProperty("thinkingMode")
-    val thinkingMode: kotlin.Boolean
+    val thinkingMode: kotlin.Boolean,
+
+    /* 字段 thinkingConfig / thinking config field。 */
+    @param:JsonProperty("thinkingConfig")
+    @get:JsonProperty("thinkingConfig")
+    val thinkingConfig: ThinkingCapabilityConfig? = null
 
 ) {
 

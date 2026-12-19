@@ -78,15 +78,15 @@ data class SpeechTranscriptionInput (
     /**
      * 字段 language / language field。
      *
-     * Values: AUTO,ZH,YUE,EN,JA,KO,unknown_default_open_api
+     * Values: auto,zh,yue,en,ja,ko,unknown_default_open_api
      */
     enum class Language(@get:JsonValue val value: kotlin.String) {
-        @JsonProperty(value = "AUTO") AUTO("AUTO"),
-        @JsonProperty(value = "ZH") ZH("ZH"),
-        @JsonProperty(value = "YUE") YUE("YUE"),
-        @JsonProperty(value = "EN") EN("EN"),
-        @JsonProperty(value = "JA") JA("JA"),
-        @JsonProperty(value = "KO") KO("KO"),
+        @JsonProperty(value = "auto") auto("auto"),
+        @JsonProperty(value = "zh") zh("zh"),
+        @JsonProperty(value = "yue") yue("yue"),
+        @JsonProperty(value = "en") en("en"),
+        @JsonProperty(value = "ja") ja("ja"),
+        @JsonProperty(value = "ko") ko("ko"),
         @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
     }
 

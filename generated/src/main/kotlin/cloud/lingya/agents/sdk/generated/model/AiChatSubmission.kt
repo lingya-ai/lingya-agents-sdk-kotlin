@@ -26,6 +26,7 @@ package cloud.lingya.agents.sdk.generated.model
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.fasterxml.jackson.annotation.JsonValue
 
 /**
  * AiChatSubmission 的公开协议结构。 / Public contract for ai chat submission.
@@ -34,6 +35,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param messageId 消息 ID / message ID。
  * @param disposition 字段 disposition / disposition field。 Dispatch disposition. Unknown future values must be preserved.
  * @param status 当前状态 / current status。 Persisted message status. Unknown future values must be preserved.
+ * @param placement 字段 placement / placement field。
+ * @param parentMessageId 字段 contentMd5 / content md5 field。
  */
 
 
@@ -57,10 +60,29 @@ data class AiChatSubmission (
     /* 当前状态 / current status。 Persisted message status. Unknown future values must be preserved. */
     @param:JsonProperty("status")
     @get:JsonProperty("status")
-    val status: kotlin.String
+    val status: kotlin.String,
+
+    /* 字段 placement / placement field。 */
+    @param:JsonProperty("placement")
+    @get:JsonProperty("placement")
+    val placement: AiChatSubmission.Placement? = null,
+
+    /* 字段 contentMd5 / content md5 field。 */
+    @param:JsonProperty("parentMessageId")
+    @get:JsonProperty("parentMessageId")
+    val parentMessageId: kotlin.String? = null
 
 ) {
 
+    /**
+     * 字段 placement / placement field。
+     *
+     * Values: STEERING,unknown_default_open_api
+     */
+    enum class Placement(@get:JsonValue val value: kotlin.String) {
+        @JsonProperty(value = "STEERING") STEERING("STEERING"),
+        @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
+    }
 
 }
 

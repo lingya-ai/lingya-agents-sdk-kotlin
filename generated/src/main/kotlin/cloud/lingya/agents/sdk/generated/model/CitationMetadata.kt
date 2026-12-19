@@ -32,6 +32,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  *
  * @param type 类型判别值 / type discriminator。
  * @param referenceId 字段 referenceId / reference id field。
+ * @param sourceDeleted 来源知识库是否已软删除。 / Whether the source knowledge item has been soft-deleted.
  * @param title 标题 / title。
  * @param description 可读说明 / human-readable description。
  */
@@ -48,6 +49,11 @@ data class CitationMetadata (
     @param:JsonProperty("referenceId")
     @get:JsonProperty("referenceId")
     val referenceId: kotlin.Long,
+
+    /* 来源知识库是否已软删除。 / Whether the source knowledge item has been soft-deleted. */
+    @param:JsonProperty("sourceDeleted")
+    @get:JsonProperty("sourceDeleted")
+    val sourceDeleted: kotlin.Boolean,
 
     /* 标题 / title。 */
     @param:JsonProperty("title")

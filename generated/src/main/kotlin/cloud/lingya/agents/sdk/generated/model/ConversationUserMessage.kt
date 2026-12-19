@@ -24,6 +24,7 @@
 package cloud.lingya.agents.sdk.generated.model
 
 import cloud.lingya.agents.sdk.generated.model.ConversationReference
+import cloud.lingya.agents.sdk.generated.model.ImageEditIntent
 import cloud.lingya.agents.sdk.generated.model.MediaAttachment
 import cloud.lingya.agents.sdk.generated.model.MultimodalMediaAttachment
 
@@ -41,6 +42,7 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param multimodalAttachments 字段 multimodalAttachments / multimodal attachments field。
  * @param attachments 字段 attachments / attachments field。
  * @param referenceConversations 字段 referenceConversations / reference conversations field。
+ * @param imageEditIntents 字段 imageEditIntents / image edit intents field。
  */
 
 
@@ -79,7 +81,12 @@ data class ConversationUserMessage (
     /* 字段 referenceConversations / reference conversations field。 */
     @param:JsonProperty("referenceConversations")
     @get:JsonProperty("referenceConversations")
-    val referenceConversations: kotlin.collections.List<ConversationReference>? = null
+    val referenceConversations: kotlin.collections.List<ConversationReference>? = null,
+
+    /* 字段 imageEditIntents / image edit intents field。 */
+    @param:JsonProperty("imageEditIntents")
+    @get:JsonProperty("imageEditIntents")
+    val imageEditIntents: kotlin.collections.List<ImageEditIntent>? = null
 
 ) {
 

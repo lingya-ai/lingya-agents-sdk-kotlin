@@ -25,7 +25,7 @@ package cloud.lingya.agents.sdk.generated.model
 
 import cloud.lingya.agents.sdk.generated.model.ArtifactInfo
 import cloud.lingya.agents.sdk.generated.model.ConversationContextUsage
-import cloud.lingya.agents.sdk.generated.model.Usage
+import cloud.lingya.agents.sdk.generated.model.EventUsage
 import cloud.lingya.agents.sdk.generated.model.WorkspaceNonFileArtifact
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
@@ -62,7 +62,7 @@ data class AiChatEndBriefEvent (
     /* 字段 totalUsage / total usage field。 */
     @param:JsonProperty("totalUsage")
     @get:JsonProperty("totalUsage")
-    val totalUsage: Usage,
+    val totalUsage: EventUsage,
 
     /* 字段 artifacts / artifacts field。 */
     @param:JsonProperty("artifacts")

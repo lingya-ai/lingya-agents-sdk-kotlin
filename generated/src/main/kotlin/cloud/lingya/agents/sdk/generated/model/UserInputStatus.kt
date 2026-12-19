@@ -23,6 +23,7 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.AskUserQuestionOption
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -58,7 +59,7 @@ data class UserInputStatus (
     /* 字段 options / options field。 */
     @param:JsonProperty("options")
     @get:JsonProperty("options")
-    val options: kotlin.collections.List<kotlin.String>? = null,
+    val options: kotlin.collections.List<AskUserQuestionOption>? = null,
 
     /* 字段 multiple / multiple field。 */
     @param:JsonProperty("multiple")

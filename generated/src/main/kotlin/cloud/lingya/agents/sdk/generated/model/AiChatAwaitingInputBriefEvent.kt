@@ -85,7 +85,7 @@ data class AiChatAwaitingInputBriefEvent (
     /* 字段 timeoutSeconds / timeout seconds field。 */
     @param:JsonProperty("timeoutSeconds")
     @get:JsonProperty("timeoutSeconds")
-    val timeoutSeconds: kotlin.Long,
+    val timeoutSeconds: kotlin.Int,
 
     /* 字段 serverNow / server now field。 */
     @param:JsonProperty("serverNow")
