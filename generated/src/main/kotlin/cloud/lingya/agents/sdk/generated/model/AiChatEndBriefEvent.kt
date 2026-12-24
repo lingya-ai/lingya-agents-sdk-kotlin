@@ -26,6 +26,7 @@ package cloud.lingya.agents.sdk.generated.model
 import cloud.lingya.agents.sdk.generated.model.ArtifactInfo
 import cloud.lingya.agents.sdk.generated.model.ConversationContextUsage
 import cloud.lingya.agents.sdk.generated.model.EventUsage
+import cloud.lingya.agents.sdk.generated.model.KnowledgeEndCitationItem
 import cloud.lingya.agents.sdk.generated.model.WorkspaceNonFileArtifact
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
@@ -43,6 +44,9 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param messageContextUsageRatio 字段 messageContextUsageRatio / message context usage ratio field。
  * @param contextWindowUsage 字段 contextWindowUsage / context window usage field。
  * @param conflictPaths 字段 conflictPaths / conflict paths field。
+ * @param knowledgeCitations 回合终态权威知识引用白名单 / authoritative knowledge citation whitelist emitted at turn end。
+ * @param citationValidationStatus 知识引用白名单校验状态（PASSED / NORMALIZED / SANITIZED）；未触发时为 null。 / Knowledge citation whitelist validation status (PASSED / NORMALIZED / SANITIZED); null when not triggered.
+ * @param invalidCitationCount 本轮检出的非法或幻觉引用数量；未触发时为 null。 / Number of invalid or hallucinated citations detected in this turn; null when not triggered.
  * @param createdTime 创建时间 / creation time。
  */
 
@@ -88,6 +92,21 @@ data class AiChatEndBriefEvent (
     @param:JsonProperty("conflictPaths")
     @get:JsonProperty("conflictPaths")
     val conflictPaths: kotlin.collections.List<kotlin.String>? = null,
+
+    /* 回合终态权威知识引用白名单 / authoritative knowledge citation whitelist emitted at turn end。 */
+    @param:JsonProperty("knowledgeCitations")
+    @get:JsonProperty("knowledgeCitations")
+    val knowledgeCitations: kotlin.collections.List<KnowledgeEndCitationItem>? = null,
+
+    /* 知识引用白名单校验状态（PASSED / NORMALIZED / SANITIZED）；未触发时为 null。 / Knowledge citation whitelist validation status (PASSED / NORMALIZED / SANITIZED); null when not triggered. */
+    @param:JsonProperty("citationValidationStatus")
+    @get:JsonProperty("citationValidationStatus")
+    val citationValidationStatus: kotlin.String? = null,
+
+    /* 本轮检出的非法或幻觉引用数量；未触发时为 null。 / Number of invalid or hallucinated citations detected in this turn; null when not triggered. */
+    @param:JsonProperty("invalidCitationCount")
+    @get:JsonProperty("invalidCitationCount")
+    val invalidCitationCount: kotlin.Int? = null,
 
     /* 创建时间 / creation time。 */
     @param:JsonProperty("createdTime")

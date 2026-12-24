@@ -23,6 +23,7 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.AgentMessagePlacementIntent
 import cloud.lingya.agents.sdk.generated.model.AiChatFileRef
 import cloud.lingya.agents.sdk.generated.model.ChatModelSpec
 import cloud.lingya.agents.sdk.generated.model.ClientContextInput
@@ -32,6 +33,7 @@ import cloud.lingya.agents.sdk.generated.model.ImageEditIntentInput
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
+import com.fasterxml.jackson.annotation.JsonValue
 
 /**
  * AiChatInput 的公开协议结构。 / Public contract for ai chat input.
@@ -48,6 +50,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param imageEditIntents 结构化图片编辑意图列表（最多 16 条）。 / Structured image-edit intents (at most 16 items).
  * @param clientTools 本回合可用的客户端工具定义；仅当前请求生效，不跨回合持久保存，且在计划模式/目标模式/插队模式下受限。 / Client-side tool definitions available for this turn only; not persisted across turns and restricted in plan, goal, and steer modes.
  * @param clientContext 宿主当前状态快照（如表单值与修订号），每回合动态注入模型消息而不写入系统提示词。 / Current host state snapshot (such as form values and revision) injected dynamically per turn without mutating the system prompt.
+ * @param placement 提交消息时请求的投递位置意图（QUEUE 或 STEER）；缺省按 QUEUE 排队，服务端可能按活动回合与模式限制降级为排队。 / Requested message placement intent (QUEUE or STEER); defaults to QUEUE and may fall back to queueing depending on turn state and mode restrictions.
  */
 
 
@@ -111,7 +114,12 @@ data class AiChatInput (
     /* 宿主当前状态快照（如表单值与修订号），每回合动态注入模型消息而不写入系统提示词。 / Current host state snapshot (such as form values and revision) injected dynamically per turn without mutating the system prompt. */
     @param:JsonProperty("clientContext")
     @get:JsonProperty("clientContext")
-    val clientContext: ClientContextInput? = null
+    val clientContext: ClientContextInput? = null,
+
+    /* 提交消息时请求的投递位置意图（QUEUE 或 STEER）；缺省按 QUEUE 排队，服务端可能按活动回合与模式限制降级为排队。 / Requested message placement intent (QUEUE or STEER); defaults to QUEUE and may fall back to queueing depending on turn state and mode restrictions. */
+    @param:JsonProperty("placement")
+    @get:JsonProperty("placement")
+    val placement: AgentMessagePlacementIntent? = null
 
 ) {
 

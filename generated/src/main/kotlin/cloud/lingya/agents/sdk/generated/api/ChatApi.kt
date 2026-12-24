@@ -76,6 +76,7 @@ interface ChatApi {
      *  - 201: 向已有会话提交消息 / Submit a message to an existing conversation 的成功响应。 / Successful response for continueChat.
      *  - 401: 接口错误。 / API error.
      *  - 403: 接口错误。 / API error.
+     *  - 409: 接口错误。 / API error.
      *  - 413: 接口错误。 / API error.
      *  - 422: 参数校验错误。 / Validation error.
      *  - 429: 接口错误。 / API error.
@@ -98,6 +99,7 @@ interface ChatApi {
      *  - 201: 创建会话并提交消息 / Create a conversation and submit a message 的成功响应。 / Successful response for createChat.
      *  - 401: 接口错误。 / API error.
      *  - 403: 接口错误。 / API error.
+     *  - 409: 接口错误。 / API error.
      *  - 413: 接口错误。 / API error.
      *  - 422: 参数校验错误。 / Validation error.
      *  - 429: 接口错误。 / API error.

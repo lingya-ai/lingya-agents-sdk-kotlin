@@ -23,7 +23,6 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
-import cloud.lingya.agents.sdk.generated.model.SubchunkMatch
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -34,11 +33,8 @@ import com.fasterxml.jackson.annotation.JsonValue
  *
  * @param type 类型判别值 / type discriminator。
  * @param chunkId 字段 chunkId / chunk id field。
- * @param fromSubchunk 字段 fromSubchunk / from subchunk field。
- * @param matchedSubchunks 字段 matchedSubchunks / matched subchunks field。
  * @param score 字段 score / score field。
  * @param source 字段 source / source field。
- * @param mainChunkScore 字段 mainChunkScore / main chunk score field。
  * @param referenceId 字段 referenceId / reference id field。
  */
 
@@ -55,16 +51,6 @@ data class ChunkKnowledgeCitation (
     @get:JsonProperty("chunkId")
     val chunkId: kotlin.Long,
 
-    /* 字段 fromSubchunk / from subchunk field。 */
-    @param:JsonProperty("fromSubchunk")
-    @get:JsonProperty("fromSubchunk")
-    val fromSubchunk: kotlin.Boolean,
-
-    /* 字段 matchedSubchunks / matched subchunks field。 */
-    @param:JsonProperty("matchedSubchunks")
-    @get:JsonProperty("matchedSubchunks")
-    val matchedSubchunks: kotlin.collections.List<SubchunkMatch>,
-
     /* 字段 score / score field。 */
     @param:JsonProperty("score")
     @get:JsonProperty("score")
@@ -74,11 +60,6 @@ data class ChunkKnowledgeCitation (
     @param:JsonProperty("source")
     @get:JsonProperty("source")
     val source: ChunkKnowledgeCitation.Source,
-
-    /* 字段 mainChunkScore / main chunk score field。 */
-    @param:JsonProperty("mainChunkScore")
-    @get:JsonProperty("mainChunkScore")
-    val mainChunkScore: kotlin.Double? = null,
 
     /* 字段 referenceId / reference id field。 */
     @param:JsonProperty("referenceId")
@@ -99,7 +80,7 @@ data class ChunkKnowledgeCitation (
     /**
      * 字段 source / source field。
      *
-     * Values: VECTOR,FULLTEXT,HYBRID,GRAPH,TRAJECTORY,DIRECT,unknown_default_open_api
+     * Values: VECTOR,FULLTEXT,HYBRID,GRAPH,TRAJECTORY,DIRECT,MULTI_HOP,unknown_default_open_api
      */
     enum class Source(@get:JsonValue val value: kotlin.String) {
         @JsonProperty(value = "VECTOR") VECTOR("VECTOR"),
@@ -108,6 +89,7 @@ data class ChunkKnowledgeCitation (
         @JsonProperty(value = "GRAPH") GRAPH("GRAPH"),
         @JsonProperty(value = "TRAJECTORY") TRAJECTORY("TRAJECTORY"),
         @JsonProperty(value = "DIRECT") DIRECT("DIRECT"),
+        @JsonProperty(value = "MULTI_HOP") MULTI_HOP("MULTI_HOP"),
         @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
     }
 

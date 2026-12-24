@@ -110,10 +110,11 @@ interface MessagesApi {
      * @param orderDirection 排序方向。 / Sort direction. (optional, default to OrderDirection.ASC)
      * @param orderNullHandling 空值排序策略。 / Null ordering strategy. (optional, default to OrderNullHandling.NATIVE)
      * @param keyword 标题或正文检索关键字。 / Title or content search keyword. (optional)
+     * @param hideInlinedSteering 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false. (optional, default to false)
      * @return [CollaborationChildConversation]
      */
     @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}")
-    suspend fun getCollaborationChildConversation(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("childConversationId") childConversationId: kotlin.String, @Query("current") current: kotlin.Int? = null, @Query("size") size: kotlin.Int? = 30, @Query("orderBy") orderBy: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null, @Query("orderDirection") orderDirection: OrderDirectionGetCollaborationChildConversation? = OrderDirectionGetCollaborationChildConversation.ASC, @Query("orderNullHandling") orderNullHandling: OrderNullHandlingGetCollaborationChildConversation? = OrderNullHandlingGetCollaborationChildConversation.NATIVE, @Query("keyword") keyword: kotlin.String? = null): Response<CollaborationChildConversation>
+    suspend fun getCollaborationChildConversation(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Path("childConversationId") childConversationId: kotlin.String, @Query("current") current: kotlin.Int? = null, @Query("size") size: kotlin.Int? = 30, @Query("orderBy") orderBy: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null, @Query("orderDirection") orderDirection: OrderDirectionGetCollaborationChildConversation? = OrderDirectionGetCollaborationChildConversation.ASC, @Query("orderNullHandling") orderNullHandling: OrderNullHandlingGetCollaborationChildConversation? = OrderNullHandlingGetCollaborationChildConversation.NATIVE, @Query("keyword") keyword: kotlin.String? = null, @Query("hideInlinedSteering") hideInlinedSteering: kotlin.Boolean? = false): Response<CollaborationChildConversation>
 
     /**
      * POST api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/collaboration/children/{childConversationId}/events/batch
@@ -314,10 +315,11 @@ interface MessagesApi {
      * @param orderDirection 排序方向。 / Sort direction. (optional, default to OrderDirection.ASC)
      * @param orderNullHandling 空值排序策略。 / Null ordering strategy. (optional, default to OrderNullHandling.NATIVE)
      * @param keyword 标题或正文检索关键字。 / Title or content search keyword. (optional)
+     * @param hideInlinedSteering 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false. (optional, default to false)
      * @return [ConversationMessagePage]
      */
     @GET("api/agents/channel/openapi/v1/{channelId}/chat/conversations/{conversationId}/messages")
-    suspend fun listConversationMessages(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Query("current") current: kotlin.Int? = null, @Query("size") size: kotlin.Int? = 30, @Query("orderBy") orderBy: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null, @Query("orderDirection") orderDirection: OrderDirectionListConversationMessages? = OrderDirectionListConversationMessages.ASC, @Query("orderNullHandling") orderNullHandling: OrderNullHandlingListConversationMessages? = OrderNullHandlingListConversationMessages.NATIVE, @Query("keyword") keyword: kotlin.String? = null): Response<ConversationMessagePage>
+    suspend fun listConversationMessages(@Path("channelId") channelId: kotlin.String, @Path("conversationId") conversationId: kotlin.String, @Query("current") current: kotlin.Int? = null, @Query("size") size: kotlin.Int? = 30, @Query("orderBy") orderBy: @JvmSuppressWildcards kotlin.collections.List<kotlin.String>? = null, @Query("orderDirection") orderDirection: OrderDirectionListConversationMessages? = OrderDirectionListConversationMessages.ASC, @Query("orderNullHandling") orderNullHandling: OrderNullHandlingListConversationMessages? = OrderNullHandlingListConversationMessages.NATIVE, @Query("keyword") keyword: kotlin.String? = null, @Query("hideInlinedSteering") hideInlinedSteering: kotlin.Boolean? = false): Response<ConversationMessagePage>
 
 
     /**
@@ -467,6 +469,7 @@ interface MessagesApi {
      *  - 200: 调整排队消息 / Update a queued message 的成功响应。 / Successful response for updateQueuedMessage.
      *  - 401: 接口错误。 / API error.
      *  - 403: 接口错误。 / API error.
+     *  - 409: 接口错误。 / API error.
      *  - 413: 接口错误。 / API error.
      *  - 422: 参数校验错误。 / Validation error.
      *  - 429: 接口错误。 / API error.

@@ -25,6 +25,7 @@ public class BlockingMessagesApi internal constructor(
      * @param orderDirection 排序方向。 / Sort direction.
      * @param orderNullHandling 空值排序策略。 / Null ordering strategy.
      * @param keyword 标题或正文检索关键字。 / Title or content search keyword.
+     * @param hideInlinedSteering 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false.
      * @return 契约定义的强类型响应。 / The typed response defined by the contract.
      */
     public fun listConversationMessages(
@@ -35,8 +36,9 @@ public class BlockingMessagesApi internal constructor(
         orderDirection: GeneratedMessagesApi.OrderDirectionListConversationMessages? = GeneratedMessagesApi.OrderDirectionListConversationMessages.ASC,
         orderNullHandling: GeneratedMessagesApi.OrderNullHandlingListConversationMessages? = GeneratedMessagesApi.OrderNullHandlingListConversationMessages.NATIVE,
         keyword: kotlin.String? = null,
+        hideInlinedSteering: kotlin.Boolean? = false,
     ): ConversationMessagePage = runBlocking {
-        delegate.listConversationMessages(conversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword)
+        delegate.listConversationMessages(conversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword, hideInlinedSteering)
     }
 
     public fun listConversationMessages(
@@ -47,8 +49,9 @@ public class BlockingMessagesApi internal constructor(
         orderDirection: GeneratedMessagesApi.OrderDirectionListConversationMessages? = GeneratedMessagesApi.OrderDirectionListConversationMessages.ASC,
         orderNullHandling: GeneratedMessagesApi.OrderNullHandlingListConversationMessages? = GeneratedMessagesApi.OrderNullHandlingListConversationMessages.NATIVE,
         keyword: kotlin.String? = null,
+        hideInlinedSteering: kotlin.Boolean? = false,
         requestOptions: RequestOptions,
-    ): ConversationMessagePage = runBlocking { delegate.listConversationMessages(conversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword, requestOptions) }
+    ): ConversationMessagePage = runBlocking { delegate.listConversationMessages(conversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword, hideInlinedSteering, requestOptions) }
     /**
      * 读取单条会话消息 / Get a conversation message
      *
@@ -336,6 +339,7 @@ public class BlockingMessagesApi internal constructor(
      * @param orderDirection 排序方向。 / Sort direction.
      * @param orderNullHandling 空值排序策略。 / Null ordering strategy.
      * @param keyword 标题或正文检索关键字。 / Title or content search keyword.
+     * @param hideInlinedSteering 是否隐藏已由插队事件内联承载的插队消息；默认 false。 / Whether to hide steering messages already inlined into parent turn events; defaults to false.
      * @return 契约定义的强类型响应。 / The typed response defined by the contract.
      */
     public fun getCollaborationChildConversation(
@@ -347,8 +351,9 @@ public class BlockingMessagesApi internal constructor(
         orderDirection: GeneratedMessagesApi.OrderDirectionGetCollaborationChildConversation? = GeneratedMessagesApi.OrderDirectionGetCollaborationChildConversation.ASC,
         orderNullHandling: GeneratedMessagesApi.OrderNullHandlingGetCollaborationChildConversation? = GeneratedMessagesApi.OrderNullHandlingGetCollaborationChildConversation.NATIVE,
         keyword: kotlin.String? = null,
+        hideInlinedSteering: kotlin.Boolean? = false,
     ): CollaborationChildConversation = runBlocking {
-        delegate.getCollaborationChildConversation(conversationId, childConversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword)
+        delegate.getCollaborationChildConversation(conversationId, childConversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword, hideInlinedSteering)
     }
 
     public fun getCollaborationChildConversation(
@@ -360,8 +365,9 @@ public class BlockingMessagesApi internal constructor(
         orderDirection: GeneratedMessagesApi.OrderDirectionGetCollaborationChildConversation? = GeneratedMessagesApi.OrderDirectionGetCollaborationChildConversation.ASC,
         orderNullHandling: GeneratedMessagesApi.OrderNullHandlingGetCollaborationChildConversation? = GeneratedMessagesApi.OrderNullHandlingGetCollaborationChildConversation.NATIVE,
         keyword: kotlin.String? = null,
+        hideInlinedSteering: kotlin.Boolean? = false,
         requestOptions: RequestOptions,
-    ): CollaborationChildConversation = runBlocking { delegate.getCollaborationChildConversation(conversationId, childConversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword, requestOptions) }
+    ): CollaborationChildConversation = runBlocking { delegate.getCollaborationChildConversation(conversationId, childConversationId, current, size, orderBy, orderDirection, orderNullHandling, keyword, hideInlinedSteering, requestOptions) }
     /**
      * 批量读取协作子会话事件 / Get collaboration child events in batch
      *

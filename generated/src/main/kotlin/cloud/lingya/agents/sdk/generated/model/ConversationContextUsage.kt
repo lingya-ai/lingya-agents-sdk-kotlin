@@ -42,6 +42,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
  * @param calculationSource 字段 calculationSource / calculation source field。
  * @param activeUsageRatio 字段 activeUsageRatio / active usage ratio field。
  * @param requiredUsageRatio 字段 requiredUsageRatio / required usage ratio field。
+ * @param providerConfirmedInputTokens 供应商最近一次真实计费回报确认的纯输入 Token 数；无有效锚点时为 null。 / Provider-confirmed input token count from the latest billing anchor; null when unavailable.
  */
 
 
@@ -105,7 +106,12 @@ data class ConversationContextUsage (
     /* 字段 requiredUsageRatio / required usage ratio field。 */
     @param:JsonProperty("requiredUsageRatio")
     @get:JsonProperty("requiredUsageRatio")
-    val requiredUsageRatio: kotlin.Double? = null
+    val requiredUsageRatio: kotlin.Double? = null,
+
+    /* 供应商最近一次真实计费回报确认的纯输入 Token 数；无有效锚点时为 null。 / Provider-confirmed input token count from the latest billing anchor; null when unavailable. */
+    @param:JsonProperty("providerConfirmedInputTokens")
+    @get:JsonProperty("providerConfirmedInputTokens")
+    val providerConfirmedInputTokens: kotlin.Long? = null
 
 ) {
 
