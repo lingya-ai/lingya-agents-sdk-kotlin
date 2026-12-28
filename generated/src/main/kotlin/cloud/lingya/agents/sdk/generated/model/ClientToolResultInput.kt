@@ -24,6 +24,7 @@
 package cloud.lingya.agents.sdk.generated.model
 
 import cloud.lingya.agents.sdk.generated.model.ClientContextInput
+import cloud.lingya.agents.sdk.generated.model.ClientToolDefinitionInput
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
 import com.fasterxml.jackson.annotation.JsonProperty
@@ -39,6 +40,7 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param output 客户端返回的结构化结果对象（序列化后不超过 32 KiB）。 / Structured result object returned by the client (at most 32 KiB serialized).
  * @param errorMessage 字段 errorMessage / error message field。
  * @param updatedContext 字段 updatedContext / updated context field。
+ * @param updatedTools 可选的更新后客户端工具列表（如页面跳转后新路由挂载的表单工具，最多 20 个，总大小不超过 128 KiB），供同回合后续推理立即可用。 / Optional updated client-tool definitions (such as form tools mounted on a navigated route, at most 20 items and 128 KiB serialized) immediately available to subsequent reasoning in the same turn.
  */
 
 
@@ -77,7 +79,12 @@ data class ClientToolResultInput (
     /* 字段 updatedContext / updated context field。 */
     @param:JsonProperty("updatedContext")
     @get:JsonProperty("updatedContext")
-    val updatedContext: ClientContextInput? = null
+    val updatedContext: ClientContextInput? = null,
+
+    /* 可选的更新后客户端工具列表（如页面跳转后新路由挂载的表单工具，最多 20 个，总大小不超过 128 KiB），供同回合后续推理立即可用。 / Optional updated client-tool definitions (such as form tools mounted on a navigated route, at most 20 items and 128 KiB serialized) immediately available to subsequent reasoning in the same turn. */
+    @param:JsonProperty("updatedTools")
+    @get:JsonProperty("updatedTools")
+    val updatedTools: kotlin.collections.List<ClientToolDefinitionInput>? = null
 
 ) {
 
