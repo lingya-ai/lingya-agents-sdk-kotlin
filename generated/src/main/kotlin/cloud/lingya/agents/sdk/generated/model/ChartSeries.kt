@@ -78,12 +78,19 @@ data class ChartSeries (
     /**
      * 字段 renderType / render type field。
      *
-     * Values: BAR,LINE,PIE,unknown_default_open_api
+     * Values: BAR,LINE,PIE,AREA,FUNNEL,RADAR,SCATTER,HEATMAP,BOXPLOT,SANKEY,unknown_default_open_api
      */
     enum class RenderType(@get:JsonValue val value: kotlin.String) {
         @JsonProperty(value = "BAR") BAR("BAR"),
         @JsonProperty(value = "LINE") LINE("LINE"),
         @JsonProperty(value = "PIE") PIE("PIE"),
+        @JsonProperty(value = "AREA") AREA("AREA"),
+        @JsonProperty(value = "FUNNEL") FUNNEL("FUNNEL"),
+        @JsonProperty(value = "RADAR") RADAR("RADAR"),
+        @JsonProperty(value = "SCATTER") SCATTER("SCATTER"),
+        @JsonProperty(value = "HEATMAP") HEATMAP("HEATMAP"),
+        @JsonProperty(value = "BOXPLOT") BOXPLOT("BOXPLOT"),
+        @JsonProperty(value = "SANKEY") SANKEY("SANKEY"),
         @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
     }
     /**

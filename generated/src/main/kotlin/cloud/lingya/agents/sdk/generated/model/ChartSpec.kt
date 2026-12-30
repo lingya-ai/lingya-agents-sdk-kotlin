@@ -23,6 +23,8 @@
 
 package cloud.lingya.agents.sdk.generated.model
 
+import cloud.lingya.agents.sdk.generated.model.ChartBoxplotColumns
+import cloud.lingya.agents.sdk.generated.model.ChartNumberFormat
 import cloud.lingya.agents.sdk.generated.model.ChartSeries
 
 import com.fasterxml.jackson.annotation.JsonEnumDefaultValue
@@ -35,14 +37,26 @@ import com.fasterxml.jackson.annotation.JsonValue
  * @param version 字段 version / version field。
  * @param type 类型判别值 / type discriminator。
  * @param title 标题 / title。
- * @param categoryColumn 字段 categoryColumn / category column field。
- * @param categoryType 字段 categoryType / category type field。
  * @param orientation 字段 orientation / orientation field。
  * @param series 字段 series / series field。
  * @param legend 字段 legend / legend field。
  * @param dataZoom 字段 dataZoom / data zoom field。
  * @param nullPolicy 字段 nullPolicy / null policy field。
  * @param subtitle 字段 subtitle / subtitle field。
+ * @param categoryColumn 类目轴列名；无类目轴的 V2 图表（如散点图、桑基图、热力图）可省略或为 null。 / Category axis column name; omitted or null for V2 charts without a category axis (such as scatter, Sankey, or heatmap).
+ * @param categoryType 类目轴类型（CATEGORY / TIME）；无类目轴的 V2 图表可省略或为 null。 / Category axis type (CATEGORY / TIME); omitted or null for V2 charts without a category axis.
+ * @param xColumn 散点图或二维图表 X 轴列名（V2）。 / X-axis column name for scatter or 2D charts (V2).
+ * @param xAxisType 散点图 X 轴语义类型（VALUE / TIME，V2）。 / Semantic X-axis type for scatter charts (VALUE / TIME, V2).
+ * @param xNumberFormat 散点图数值 X 轴格式化配置（V2）。 / Number formatting configuration for numeric X-axis in scatter charts (V2).
+ * @param yColumn 二维图表（如热力图）Y 轴列名（V2）。 / Y-axis column name for 2D charts such as heatmaps (V2).
+ * @param groupColumn 分组列名（如散点图系列分组，V2）。 / Grouping column name (such as series grouping in scatter charts, V2).
+ * @param sizeColumn 气泡图点大小绑定列名（V2）。 / Column name controlling point size in bubble/scatter charts (V2).
+ * @param labelColumn 数据点标签列名（V2）。 / Column name providing point labels (V2).
+ * @param boxplotMode 箱线图数据输入模式（RAW 原始明细 / PRECOMPUTED 预聚合五数，V2）。 / Boxplot data input mode (RAW detail rows or PRECOMPUTED five-number summary, V2).
+ * @param boxplotColumns 预聚合箱线图五数概括列绑定（V2）。 / Column bindings for precomputed boxplot five-number summaries (V2).
+ * @param sourceColumn 桑基图起点节点列名（V2）。 / Source node column name for Sankey diagrams (V2).
+ * @param targetColumn 桑基图终点节点列名（V2）。 / Target node column name for Sankey diagrams (V2).
+ * @param funnelSort 漏斗图阶段排序方式（NONE 保持查询顺序 / DESCENDING 降序，V2）。 / Stage sorting mode for funnel charts (NONE to preserve query order, or DESCENDING, V2).
  */
 
 
@@ -62,16 +76,6 @@ data class ChartSpec (
     @param:JsonProperty("title")
     @get:JsonProperty("title")
     val title: kotlin.String,
-
-    /* 字段 categoryColumn / category column field。 */
-    @param:JsonProperty("categoryColumn")
-    @get:JsonProperty("categoryColumn")
-    val categoryColumn: kotlin.String,
-
-    /* 字段 categoryType / category type field。 */
-    @param:JsonProperty("categoryType")
-    @get:JsonProperty("categoryType")
-    val categoryType: ChartSpec.CategoryType,
 
     /* 字段 orientation / orientation field。 */
     @param:JsonProperty("orientation")
@@ -101,14 +105,84 @@ data class ChartSpec (
     /* 字段 subtitle / subtitle field。 */
     @param:JsonProperty("subtitle")
     @get:JsonProperty("subtitle")
-    val subtitle: kotlin.String? = null
+    val subtitle: kotlin.String? = null,
+
+    /* 类目轴列名；无类目轴的 V2 图表（如散点图、桑基图、热力图）可省略或为 null。 / Category axis column name; omitted or null for V2 charts without a category axis (such as scatter, Sankey, or heatmap). */
+    @param:JsonProperty("categoryColumn")
+    @get:JsonProperty("categoryColumn")
+    val categoryColumn: kotlin.String? = null,
+
+    /* 类目轴类型（CATEGORY / TIME）；无类目轴的 V2 图表可省略或为 null。 / Category axis type (CATEGORY / TIME); omitted or null for V2 charts without a category axis. */
+    @param:JsonProperty("categoryType")
+    @get:JsonProperty("categoryType")
+    val categoryType: ChartSpec.CategoryType? = null,
+
+    /* 散点图或二维图表 X 轴列名（V2）。 / X-axis column name for scatter or 2D charts (V2). */
+    @param:JsonProperty("xColumn")
+    @get:JsonProperty("xColumn")
+    val xColumn: kotlin.String? = null,
+
+    /* 散点图 X 轴语义类型（VALUE / TIME，V2）。 / Semantic X-axis type for scatter charts (VALUE / TIME, V2). */
+    @param:JsonProperty("xAxisType")
+    @get:JsonProperty("xAxisType")
+    val xAxisType: ChartSpec.XAxisType? = null,
+
+    /* 散点图数值 X 轴格式化配置（V2）。 / Number formatting configuration for numeric X-axis in scatter charts (V2). */
+    @param:JsonProperty("xNumberFormat")
+    @get:JsonProperty("xNumberFormat")
+    val xNumberFormat: ChartNumberFormat? = null,
+
+    /* 二维图表（如热力图）Y 轴列名（V2）。 / Y-axis column name for 2D charts such as heatmaps (V2). */
+    @param:JsonProperty("yColumn")
+    @get:JsonProperty("yColumn")
+    val yColumn: kotlin.String? = null,
+
+    /* 分组列名（如散点图系列分组，V2）。 / Grouping column name (such as series grouping in scatter charts, V2). */
+    @param:JsonProperty("groupColumn")
+    @get:JsonProperty("groupColumn")
+    val groupColumn: kotlin.String? = null,
+
+    /* 气泡图点大小绑定列名（V2）。 / Column name controlling point size in bubble/scatter charts (V2). */
+    @param:JsonProperty("sizeColumn")
+    @get:JsonProperty("sizeColumn")
+    val sizeColumn: kotlin.String? = null,
+
+    /* 数据点标签列名（V2）。 / Column name providing point labels (V2). */
+    @param:JsonProperty("labelColumn")
+    @get:JsonProperty("labelColumn")
+    val labelColumn: kotlin.String? = null,
+
+    /* 箱线图数据输入模式（RAW 原始明细 / PRECOMPUTED 预聚合五数，V2）。 / Boxplot data input mode (RAW detail rows or PRECOMPUTED five-number summary, V2). */
+    @param:JsonProperty("boxplotMode")
+    @get:JsonProperty("boxplotMode")
+    val boxplotMode: ChartSpec.BoxplotMode? = null,
+
+    /* 预聚合箱线图五数概括列绑定（V2）。 / Column bindings for precomputed boxplot five-number summaries (V2). */
+    @param:JsonProperty("boxplotColumns")
+    @get:JsonProperty("boxplotColumns")
+    val boxplotColumns: ChartBoxplotColumns? = null,
+
+    /* 桑基图起点节点列名（V2）。 / Source node column name for Sankey diagrams (V2). */
+    @param:JsonProperty("sourceColumn")
+    @get:JsonProperty("sourceColumn")
+    val sourceColumn: kotlin.String? = null,
+
+    /* 桑基图终点节点列名（V2）。 / Target node column name for Sankey diagrams (V2). */
+    @param:JsonProperty("targetColumn")
+    @get:JsonProperty("targetColumn")
+    val targetColumn: kotlin.String? = null,
+
+    /* 漏斗图阶段排序方式（NONE 保持查询顺序 / DESCENDING 降序，V2）。 / Stage sorting mode for funnel charts (NONE to preserve query order, or DESCENDING, V2). */
+    @param:JsonProperty("funnelSort")
+    @get:JsonProperty("funnelSort")
+    val funnelSort: ChartSpec.FunnelSort? = null
 
 ) {
 
     /**
      * 类型判别值 / type discriminator。
      *
-     * Values: BAR,LINE,BAR_LINE,STACKED_BAR,PIE,unknown_default_open_api
+     * Values: BAR,LINE,BAR_LINE,STACKED_BAR,PIE,AREA,FUNNEL,RADAR,SCATTER,HEATMAP,BOXPLOT,SANKEY,unknown_default_open_api
      */
     enum class Type(@get:JsonValue val value: kotlin.String) {
         @JsonProperty(value = "BAR") BAR("BAR"),
@@ -116,16 +190,13 @@ data class ChartSpec (
         @JsonProperty(value = "BAR_LINE") BAR_LINE("BAR_LINE"),
         @JsonProperty(value = "STACKED_BAR") STACKED_BAR("STACKED_BAR"),
         @JsonProperty(value = "PIE") PIE("PIE"),
-        @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
-    }
-    /**
-     * 字段 categoryType / category type field。
-     *
-     * Values: CATEGORY,TIME,unknown_default_open_api
-     */
-    enum class CategoryType(@get:JsonValue val value: kotlin.String) {
-        @JsonProperty(value = "CATEGORY") CATEGORY("CATEGORY"),
-        @JsonProperty(value = "TIME") TIME("TIME"),
+        @JsonProperty(value = "AREA") AREA("AREA"),
+        @JsonProperty(value = "FUNNEL") FUNNEL("FUNNEL"),
+        @JsonProperty(value = "RADAR") RADAR("RADAR"),
+        @JsonProperty(value = "SCATTER") SCATTER("SCATTER"),
+        @JsonProperty(value = "HEATMAP") HEATMAP("HEATMAP"),
+        @JsonProperty(value = "BOXPLOT") BOXPLOT("BOXPLOT"),
+        @JsonProperty(value = "SANKEY") SANKEY("SANKEY"),
         @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
     }
     /**
@@ -157,6 +228,46 @@ data class ChartSpec (
         @JsonProperty(value = "GAP") GAP("GAP"),
         @JsonProperty(value = "ZERO") ZERO("ZERO"),
         @JsonProperty(value = "REJECT") REJECT("REJECT"),
+        @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
+    }
+    /**
+     * 类目轴类型（CATEGORY / TIME）；无类目轴的 V2 图表可省略或为 null。 / Category axis type (CATEGORY / TIME); omitted or null for V2 charts without a category axis.
+     *
+     * Values: CATEGORY,TIME,unknown_default_open_api
+     */
+    enum class CategoryType(@get:JsonValue val value: kotlin.String) {
+        @JsonProperty(value = "CATEGORY") CATEGORY("CATEGORY"),
+        @JsonProperty(value = "TIME") TIME("TIME"),
+        @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
+    }
+    /**
+     * 散点图 X 轴语义类型（VALUE / TIME，V2）。 / Semantic X-axis type for scatter charts (VALUE / TIME, V2).
+     *
+     * Values: VALUE,TIME,unknown_default_open_api
+     */
+    enum class XAxisType(@get:JsonValue val value: kotlin.String) {
+        @JsonProperty(value = "VALUE") VALUE("VALUE"),
+        @JsonProperty(value = "TIME") TIME("TIME"),
+        @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
+    }
+    /**
+     * 箱线图数据输入模式（RAW 原始明细 / PRECOMPUTED 预聚合五数，V2）。 / Boxplot data input mode (RAW detail rows or PRECOMPUTED five-number summary, V2).
+     *
+     * Values: RAW,PRECOMPUTED,unknown_default_open_api
+     */
+    enum class BoxplotMode(@get:JsonValue val value: kotlin.String) {
+        @JsonProperty(value = "RAW") RAW("RAW"),
+        @JsonProperty(value = "PRECOMPUTED") PRECOMPUTED("PRECOMPUTED"),
+        @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
+    }
+    /**
+     * 漏斗图阶段排序方式（NONE 保持查询顺序 / DESCENDING 降序，V2）。 / Stage sorting mode for funnel charts (NONE to preserve query order, or DESCENDING, V2).
+     *
+     * Values: NONE,DESCENDING,unknown_default_open_api
+     */
+    enum class FunnelSort(@get:JsonValue val value: kotlin.String) {
+        @JsonProperty(value = "NONE") NONE("NONE"),
+        @JsonProperty(value = "DESCENDING") DESCENDING("DESCENDING"),
         @JsonProperty(value = "unknown_default_open_api") @JsonEnumDefaultValue unknown_default_open_api("unknown_default_open_api");
     }
 
